@@ -1,31 +1,31 @@
-# 审计包怎么检查
+# Checking audit packages
 
-这里保存最初 MA60 的 v1 包，作为历史核对基准。三个候选策略的新 v2 包位于 `final_project/cases/`，用根目录命令 `python final_project/build_cases.py` 重建。新包补入了指标配置和来源指纹，整包哈希有变化。三个已确认的 v2 包已在 chainlab 存证，记录为 9、10、11，凭据位于 `../proofs/chainlab/`，见 [测试网结果](../docs/chainlab-results.md)。此处历史 v1 包与三份 v2 包不能混用凭据。
+This directory retains the original MA60 v1 package as a historical reference. New v2 packages for three candidate strategies are under `final_project/cases/`, rebuilt from the root using `python final_project/build_cases.py`. They add indicator configuration and source fingerprints, changing full-package hashes. Three confirmed v2 packages were registered on chainlab as records 9, 10 and 11, with receipts under `../proofs/chainlab/`; see [testnet results](../docs/chainlab-results.md). Receipts are not interchangeable between historical v1 and v2 packages.
 
-`audit_package.json` 保存这次 MA60 回测的参数、数据和代码指纹、168 笔成交，以及 1765 天账户净值。`audit_manifest.json` 保存该文件的 SHA-256 和两棵 Merkle 树的根哈希。Merkle 树是对多条记录逐层计算指纹的方法，便于检查记录是否一致。
+`audit_package.json` stores the MA60 backtest parameters, data/code fingerprints, 168 fills and 1765 daily account values. `audit_manifest.json` stores its SHA-256 and two Merkle roots. Merkle trees combine record fingerprints hierarchically to check consistency.
 
-当前包的 SHA-256 是：
+Current package SHA-256:
 
 ```text
 4c676f12fa0afe37342c7dd7d67d8b9724f8042b52db79b8e0a1c4756e07ea19
 ```
 
-## 本地能做的检查
+## Local checks
 
-在仓库根目录运行：
+Run from the repository root:
 
 ```powershell
 python audit/verify_local.py
 ```
 
-脚本比较包与本地清单的哈希，然后在内存中改一笔数量，演示哈希变化。不会修改原文件。这个检查只能说明文件与本地清单一致；若包和清单一起被替换，本地比较无法提供外部证明。
+The script compares package and local manifest hashes, then changes one quantity in memory to demonstrate a hash change. Original files remain unchanged. This establishes agreement with the local manifest only; replacing both package and manifest defeats this local comparison without an external reference.
 
-## 仍需完成的部分
+## Remaining work
 
-`build_audit_package.py` 是原生成脚本，仍使用作者电脑的绝对路径；新电脑上暂时不能直接生成同一份包。PR 2 要补齐可移植的生成过程、输入检查、Merkle 重算和账本复核。原始参考代码位于 `../final_project/input/reference_v2.py`，改动后代码哈希会变化，需记录新旧包的版本关系。
+`build_audit_package.py` is the original generator and still uses the author's absolute local paths; it cannot yet reproduce the package directly on a new machine. PR 2 covers portable generation, input checks, Merkle recomputation and ledger reconciliation. Original reference code is at `../final_project/input/reference_v2.py`; changes alter its hash and require recording relationships between old and new packages.
 
-Hardhat 工程、合约和网络配置已接入。`../scripts/anchor-audit.ts` 与 `verify-audit.ts` 是本地链入口；chainlab 使用 `anchor-chainlab.ts` 与 `verify-chainlab.ts`。审核三份已存证 v2 包时，选择对应 `AUDIT_CASE` 并运行 `bun run chainlab:verify`；无需解锁账户或重新发交易。
+Hardhat, contracts and network configuration are integrated. `../scripts/anchor-audit.ts` and `verify-audit.ts` are local-chain entry points; chainlab uses `anchor-chainlab.ts` and `verify-chainlab.ts`. To review the three registered v2 packages, select the corresponding `AUDIT_CASE` and run `bun run chainlab:verify`; no account unlock or new transaction is required.
 
-三份 v2 包已完成：提交文件哈希 → 保存交易凭据 → 从链上读回哈希 → 原文件验证通过 → 修改副本验证失败 → 原文件再次通过。本目录历史 v1 审计包没有在本项目保存对应的真实链上凭据，不能用 v2 记录代替它，也不应将此 v1 包写为“已上链”。执行者在本机配置账户，无需向组员发送私钥。
+All three v2 packages completed: submit file hash -> retain transaction receipt -> read hash from chain -> original passes -> modified copy fails -> original passes again. No corresponding real on-chain receipt is retained here for historical v1; v2 records cannot substitute for it or establish v1 registration. Operators configure accounts locally and need not share private keys with teammates.
 
-区块链能提供外部的提交记录；程序是否正确仍需测试和对账，策略是否有效仍需研究。
+Blockchain provides an external submission record; program correctness still requires testing/reconciliation, and strategy validity still requires research.

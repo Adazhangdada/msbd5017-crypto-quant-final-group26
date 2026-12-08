@@ -1,13 +1,13 @@
-# 给原型页面用的示例
+# Prototype report example
 
-`review-report.json` 是一次本地检查的示例，供前端先确定字段和布局。环境字段已经替换为示例文字，不能把它当作本次检查记录，也不能根据它显示“刚刚通过”。
+`review-report.json` is a local-check example for frontend fields/layout. Environment fields use example text. It is not a current check record and cannot justify a newly-passed status.
 
-实际使用时，运行 `python final_project/review_workflow.py prepare`，读取它返回的 `report_path`。失败时显示本次错误；不要退回这个示例继续显示绿灯。
+For real use, run `python final_project/review_workflow.py prepare` and read the returned `report_path`. Show current errors on failure; do not fall back to this example as a passing result.
 
-页面建议分成三块：
+Suggested page sections:
 
-1. 计算与文件检查：本次时间、复算状态、文件变化或缺失。
-2. 三案例分析：收益与回撤、基准、市场状态、仓位与费用、年度差异和利润集中度。
-3. 交付核验：包哈希与保存凭据、本次在线核验状态。在线未运行时明确写“未执行”。
+1. Calculation and file checks: current timestamp, replay state and changed/missing files.
+2. Three-case analysis: returns/drawdown, benchmark, regimes, exposure/fees, annual differences and concentration.
+3. Delivery verification: package hash, saved receipt and current online status. Explicitly show NOT RUN when no online check occurred.
 
-各块先独立显示状态；计算通过不能代替链上核验，链上匹配也不能证明计算正确。
+Display each status independently. Calculation PASS cannot replace chain verification, and a chain match cannot establish computational correctness.

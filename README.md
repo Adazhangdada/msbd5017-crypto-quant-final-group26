@@ -6,7 +6,7 @@ MSBD5017 · Group 26. An Argo-based cryptocurrency strategy research and review 
 
 | Topic | Documentation |
 |---|---|
-| Project capabilities and reuse of Argo | [Capability inventory](docs/项目功能清单.md) |
+| Project capabilities and reuse of Argo | [Capability inventory](docs/project-capabilities.md) |
 | Research methods, three primary cases and four extended strategies | [Research guide](final_project/README.md) |
 | IC and signal-group results | [IC research](final_project/diagnostics/signal_ic/README.md) |
 | Competitor execution code and evidence | [Competitor studies](competitors/README.md) |

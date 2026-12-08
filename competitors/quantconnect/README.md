@@ -1,101 +1,101 @@
-# QuantConnect / LEAN 实测：事件驱动回测与账户模型
+# QuantConnect / LEAN study: event-driven backtesting and accounts
 
-2026年11月30日，我们直接编译并运行了QuantConnect官方开源LEAN引擎，使用C#算法和本地历史行情。**这份报告测试的是底层引擎，不是QuantConnect云端IDE**；没有登录云端、使用付费服务或启动实盘。源码固定在 [`c1c7ef32`](https://github.com/QuantConnect/Lean/tree/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb)，使用.NET SDK 10.0.401。
+On November 30, 2026, we compiled and ran QuantConnect's official open-source LEAN engine using a C# algorithm and local historical prices. **This tests the underlying engine, rather than the QuantConnect cloud IDE**; no cloud login, paid service or live trading was used. Source is pinned to [`c1c7ef32`](https://github.com/QuantConnect/Lean/tree/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb), using .NET SDK 10.0.401.
 
-## 实际完成了什么
+## Completed tasks
 
-| 任务 | 实际结果 |
+| Task | Observed result |
 |---|---|
-| 编译官方引擎与示例 | 完成；引擎逻辑未修改，只加入我们的算法文件 |
-| 读取本地BTC/ETH日线 | 转成原生crypto ZIP格式，订阅真实Crypto类型，不用股票或自定义资产代替 |
-| 运行MA60、MA20 | 两次原生回测均为Completed，162/370笔成交，均0拒单 |
-| 检查成交和账户 | 根据原生成交重算现金、币数量与每日账户价值，最大净值差小于3e-11 |
-| 结果与图表数据 | 原生输出统计、成交事件、滚动统计和图表数据，包含净值、回撤、敞口、基准等 |
-| 参数与运行编号 | 通过原生parameters传入周期；我们的运行器提供唯一algorithm-id，输出按编号保存 |
-| Object Store | 使用原生接口保存实验记录，再读取并比较，两个案例均一致 |
-| 自动结果诊断 | 引擎确实运行并输出建议，但部分诊断需要额外SPY数据，本轮不采信其显著性结论 |
+| Build official engine and example | Completed; engine logic unchanged, only our algorithm file added |
+| Read local BTC/ETH daily bars | Converted to native crypto ZIP format; genuine Crypto subscriptions rather than equities/custom assets |
+| Run MA60 and MA20 | Both native backtests Completed, 162/370 fills and 0 rejected orders |
+| Inspect fills and accounts | Reconstructed cash, asset quantities and daily value from native fills; maximum NAV difference below 3e-11 |
+| Results and chart data | Native statistics, fill events, rolling statistics and NAV/drawdown/exposure/benchmark chart data |
+| Parameters and run IDs | Period passed through native parameters; runner supplies unique algorithm-id and separate outputs |
+| Object Store | Native interface saves and reloads experiment records; both cases match |
+| Automated diagnostics | Engine produced suggestions, but some require extra SPY data; significance conclusions are not accepted in this study |
 
-账户检查是“给定原生成交后核对账目”，没有另外写一个独立LEAN信号模拟器。不能把它称为Argo三案例那种独立信号重放。
+Account checks reconcile accounts given native fills; they do not implement an independent LEAN signal simulator. This differs from independent signal replay in the three Argo cases.
 
-## 数据与规则
+## Data and conventions
 
-仍使用项目原有行情，原文件SHA-256为 `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`。每币1765根日线，价格不缩放；使用LEAN原生Binance Crypto订阅与内置现金账户、成交、费用和数量精度模型。
+The original project prices have SHA-256 `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`. Each asset has 1765 daily bars, without price scaling. Native LEAN Binance Crypto subscriptions and built-in cash-account, fill, fee and quantity-precision models are used.
 
-每次实验BTC、ETH共享10000 USDT，固定先处理BTC。买入使用当时可用USDT的45%，按原生数量刻度向下取整；使用75根日线预热，年化天数显式设为365，无风险利率显式设为0。期末不强制平仓，无法按最小数量刻度卖出的少量余币仍计入账户价值。
+BTC and ETH share 10000 USDT per experiment, processing BTC first. Each buy uses 45% of currently available USDT, rounded down to the native quantity increment. Warmup is 75 daily bars, annualisation explicitly 365 days and risk-free rate explicitly 0. No final forced liquidation occurs; residual assets below the minimum tradable increment remain in account value.
 
-我们的算法另设了50/50 BTC/ETH买入持有基准：在首个可交易时点等额买入，按内置模型的0.1%币本位买入费用计算净到账数量。它是我们配置的基准，不是外部加密指数。
+Our algorithm additionally defines a 50/50 BTC/ETH buy-and-hold benchmark: equal initial purchases at the first tradable point, with net received quantities after the model's 0.1% asset-denominated entry fees. It is our configured benchmark, rather than an external crypto index.
 
-只提供成交日线，没有提供盘口、买卖报价或历史交易规则变更。因此不主张已经模拟真实滑点、流动性或可交易容量；内置容量、alpha等数字未独立验证。
+Only trade bars were supplied, without order books, bid/ask quotes or historical trading-rule changes. Realistic slippage, liquidity and capacity are therefore not established; built-in capacity and alpha figures were not independently validated.
 
-## 结果：确认能运行，不作平台收益排名
+## Results: execution confirmation, not platform ranking
 
-| 案例 | 累计收益 | 成交笔数 | 原生报告Drawdown | 我们在下单后记录的净值回撤 | 原生累计费用 |
+| Case | Cumulative return | Fills | Native reported Drawdown | Our post-order NAV drawdown | Native cumulative fees |
 |---|---:|---:|---:|---:|---:|
-| MA60 | +134.75% | 162 | 29.1% | −29.18% | 818.49 USDT等值 |
-| MA20 | +46.89% | 370 | 26.8% | −26.84% | 1520.74 USDT等值 |
+| MA60 | +134.75% | 162 | 29.1% | -29.18% | 818.49 USDT equivalent |
+| MA20 | +46.89% | 370 | 26.8% | -26.84% | 1520.74 USDT equivalent |
 
-日频记录按**数据可知时间UTC**标注，从2022-03-17到2026-11-01，共1691个快照。最后一个对应10月31日K线结束，不能误写成有11月1日行情。
+Daily records are labelled by **UTC data availability time**, from 2022-03-17 to 2026-11-01, totalling 1691 snapshots. The last corresponds to the October 31 bar ending, rather than November 1 price data.
 
-这里的起止时点、成交价格、数量精度和费用数量处理没有与Argo或Freqtrade逐项统一，不能按收益高低给平台打分。即使MA60总收益与另一工具十分接近，也不能因此宣称逐笔完全对齐。
+Start/end times, fill prices, precision and fee-quantity treatment were not aligned rule by rule with Argo or Freqtrade. Returns cannot rank platforms; a similar MA60 total return does not establish trade-by-trade alignment.
 
-## 三个最有用的发现
+## Three useful findings
 
-### 1. 日线的日期与收到数据的时间不同
+### 1. Bar dates differ from data receipt times
 
-第一条信号记录包含：
+The first signal record contains:
 
-- K线开始：2022-03-16 00:00 UTC。
-- K线结束、算法收到数据：2022-03-17 00:00 UTC。
-- 收盘价：41114.00；MA60约39988.39。
-- 原生ImmediateFillModel在这个时点按41114.00成交。
+- Bar start: 2022-03-16 00:00 UTC.
+- Bar end and algorithm data receipt: 2022-03-17 00:00 UTC.
+- Close: 41114.00; MA60 approximately 39988.39.
+- Native ImmediateFillModel fills at 41114.00 at that point.
 
-这是使用已经结束的K线，在当时最新的已知价格上模拟立即成交。它与“拿整天收盘信息，再按这一天较早的高低价中点成交”是不同的时间关系。这里也没有声称现实中一定能在收到信号后成交到最后一笔价格；这是零滑点、无延迟的成交假设。
+This uses a completed bar and simulates immediate execution at the latest known price. Its timing differs from using an entire day's close information but filling at that day's earlier high/low midpoint. Receiving a signal does not guarantee trading at the last observed price in reality; this assumes zero slippage and latency.
 
-所以不能笼统说“同一根成交都错”或“只有下一根开盘才正确”。应该先核对K线覆盖时间、信号可知时间、订单时间及价格来源。
+Neither all same-bar fills nor all alternatives to next-open fills are inherently wrong. Check bar intervals, signal availability, order times and price sources first.
 
-### 2. 买入数量和净到账数量不是同一字段
+### 2. Requested buy quantity differs from net received quantity
 
-首笔BTC买入：
+First BTC purchase:
 
-| 字段 | 原生记录 |
+| Field | Native record |
 |---|---:|
-| 请求买入 | 0.10945 BTC |
-| 手续费 | 0.00010945 BTC |
-| 回调中的净成交数量 | 0.10934055 BTC |
-| 成交价 | 41114.00 USDT |
+| Requested buy | 0.10945 BTC |
+| Fee | 0.00010945 BTC |
+| Net fill quantity in callback | 0.10934055 BTC |
+| Fill price | 41114.00 USDT |
 
-该版本的Binance模型买入时以收到的币扣费，交易处理器相应调整成交数量。卖出费用以USDT计。若把这笔买入手续费再次从BTC数量扣掉，就会重复扣费；若把它直接当成USDT，也会记错账。
+This version's Binance model charges buy fees in the received asset and adjusts fill quantities accordingly; sell fees are in USDT. Subtracting that BTC fee again double-counts it; treating it directly as USDT also misstates the account.
 
-我们按该约定重放成交后的现金与币数量，并核对原生回调快照和每日净值，两个案例通过。原生记录、费币种与数量约定一起交付，才方便外部复核。
+We replayed cash and asset quantities under this convention and checked native callback snapshots and daily NAV; both cases passed. Delivering native records alongside fee currencies and quantity conventions enables external review.
 
-### 3. 原生曲线与下单后快照有采样差别
+### 3. Native curves and post-order snapshots use different sampling
 
-本次默认净值曲线在同一时点的订单费用扣除前采样，而我们的算法记录在下单后。例如：首个时点原生曲线为10000，我们记录为9995.5000727，差额就是首笔买入手续费的USDT等值。
+The default native NAV curve samples before order fees at the same timestamp; our algorithm records after orders. At the first point, the native curve is 10000 and ours 9995.5000727; the difference equals the first buy's fee in USDT.
 
-把每个时点的费用加回后，两种快照最大剩余差小于0.00005 USDT，与原生曲线保留四位小数一致。原生曲线精确回撤约29.1476%，统计文本再取整为29.1%；下单后曲线约29.1795%。因此表中保留各自口径，不把细小差异说成平台算错。
+Adding each point's fees back leaves a maximum residual below 0.00005 USDT, consistent with four-decimal native curves. Native precise drawdown is approximately 29.1476%, rounded in statistics to 29.1%; post-order drawdown is approximately 29.1795%. The table retains both conventions; small differences do not establish platform errors.
 
-## 自动诊断也需要核对输入
+## Automated diagnostics require input checks
 
-该版本原生输出了资金使用率、日收益显著性等提示，说明成熟平台已经在做“解释结果与诊断”，不只是显示一串统计指标。
+This version produces capital-use and daily-return-significance suggestions. Mature platforms already explain and diagnose results, rather than merely displaying statistics.
 
-但我们也发现：结果分析器另外固定请求SPY历史。算法里设置的BTC/ETH基准，并没有替换这项诊断使用的SPY；本地未提供SPY，所以日志报文件缺失。该路径在空样本下返回p=0.5，随后仍生成“不显著”的提示。
+However, its result analyser separately requests SPY history. The algorithm's BTC/ETH benchmark does not replace SPY in that diagnostic. SPY was absent locally, and logs report missing files. This path returns p=0.5 on an empty sample and still generates a non-significance suggestion.
 
-**本轮只记录这项现象，不采信这个p值，也不据此判断策略好坏。** 它不代表云端也缺SPY数据，更不等于QuantConnect所有诊断都失效。
+**We record the observation without accepting this p-value or using it to judge the strategy.** This does not establish missing SPY data in the cloud or invalidate all QuantConnect diagnostics.
 
-核查入口：[结果分析器](https://github.com/QuantConnect/Lean/blob/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb/Engine/Results/Analysis/ResultsAnalyzer.cs)、[显著性分析](https://github.com/QuantConnect/Lean/blob/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb/Engine/Results/Analysis/Analyses/StatisticalSignificanceOfDailyReturnsAnalysis.cs)。具体输出见[evidence/summary.json](evidence/summary.json)，状态明确写为 `not_validated_missing_SPY`。
+Inspection points: [results analyser](https://github.com/QuantConnect/Lean/blob/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb/Engine/Results/Analysis/ResultsAnalyzer.cs), [significance analysis](https://github.com/QuantConnect/Lean/blob/c1c7ef32ed2cbcf65c7b81ad73d7f70bce97a3fb/Engine/Results/Analysis/Analyses/StatisticalSignificanceOfDailyReturnsAnalysis.cs). Outputs are in [evidence/summary.json](evidence/summary.json), explicitly labelled `not_validated_missing_SPY`.
 
-资金使用率低也不自动等于问题。如果空仓本来就是策略设计，不能直接照自动建议提高仓位。对我们产品的启发是：诊断要带上适用条件、数据覆盖和口径，缺数据时应显示不可判断。
+Low capital use is not automatically a problem. Deliberate flat periods do not justify automatically raising exposure. Diagnostics should state assumptions, coverage and conventions, and report indeterminate results when data is missing.
 
-## 对我们项目有什么帮助
+## Implications for our project
 
-- 成熟平台已有参数入口、标准统计、敞口、记录和对象存储，不宜将这些概念写成我们的独有创新。
-- 用户真正需要知道的是：输入是什么，信号何时可知，订单如何执行，费用和账户如何记，分析依赖哪些额外数据。
-- 我们可以在Argo流程中把这些条件与独立重放、文件版本及交付核验关联起来。
-- 链上哈希匹配仍只证明交付版本相符，不能替代这里的计算与分析检查。
+- Mature platforms already provide parameters, standard statistics, exposure, records and object storage; these are not our unique innovations.
+- Users need to know the inputs, signal availability, execution rules, fee/account treatment and additional analytical data dependencies.
+- The Argo workflow can connect these conditions to independent replay, file versions and delivery verification.
+- Blockchain hash matching establishes delivery-version consistency only; it does not replace computational and analytical checks.
 
-## 怎么重跑
+## Reproduce
 
-需要Python环境中的本项目依赖、Git和.NET 10 SDK。以下均在本仓库根目录执行：
+Requires this project's Python dependencies, Git and .NET 10 SDK. Run from the repository root:
 
 ```powershell
 git clone --depth 1 https://github.com/QuantConnect/Lean.git build/quantconnect-src
@@ -107,20 +107,20 @@ python competitors/quantconnect/run_study.py
 python competitors/quantconnect/collect_evidence.py
 ```
 
-已有源码目录时跳过clone，不覆盖自己的修改。脚本只向源码目录加入我们的独立算法文件，不修改引擎逻辑。依赖和缓存留在build目录；构建需要NuGet网络，本地回测只用本地文件。我们的运行器会创建新目录，不覆盖旧回测。
+Skip clone if the source directory already exists; preserve your changes. The script only adds our standalone algorithm file and does not modify engine logic. Dependencies and caches remain under build; compilation requires NuGet network access, while backtests use local files only. The runner creates a new directory without overwriting old backtests.
 
-源码编译通过，但存在依赖安全及过时API警告，本轮没有修复或安全审计。没有跑LEAN整套单元测试，也未测Docker、LEAN CLI、云端协作、Python算法或实盘。
+Source compilation passed with dependency-security and deprecated-API warnings; these were not fixed or security-audited. The full LEAN unit suite, Docker, LEAN CLI, cloud collaboration, Python algorithms and live trading were not tested.
 
-源码搭建所需的步骤属于本次本机路径，不能据此评价云端IDE的易用性。[构建日志](evidence/build.log)保留了警告与退出结果，路径已脱敏。
+These local source-build steps do not establish cloud IDE usability. The [build log](evidence/build.log) retains warnings and exit status with local paths redacted.
 
-## 看哪些文件
+## Evidence files
 
-- [实测摘要与检查状态](evidence/summary.json)
-- [MA60原生统计摘要（仅去除机器字段和本机路径）](evidence/ma60-native-summary-redacted.json)
-- [MA60原生成交回调导出](evidence/ma60-fills.csv)、[下单后日频账户快照](evidence/ma60-daily.csv)
-- [MA20原生统计摘要](evidence/ma20-native-summary-redacted.json)
-- [MA60日志](evidence/ma60-console.log)、[MA20日志](evidence/ma20-console.log)
+- [Study summary and check statuses](evidence/summary.json)
+- [MA60 native statistics summary, machine fields and local paths removed](evidence/ma60-native-summary-redacted.json)
+- [MA60 native fill callbacks](evidence/ma60-fills.csv), [post-order daily account snapshots](evidence/ma60-daily.csv)
+- [MA20 native statistics summary](evidence/ma20-native-summary-redacted.json)
+- [MA60 log](evidence/ma60-console.log), [MA20 log](evidence/ma20-console.log)
 
-CSV来自我们的算法回调记录；统计摘要和控制台日志来自原生引擎。机器字段、本机路径做了脱敏，不能把这些脱敏文件称为原始字节。原始完整JSON、图表和配置保留在本机build目录。
+CSVs are recorded by our algorithm callbacks; statistics summaries and console logs come from the native engine. Machine fields and local paths are redacted, so these are not original byte-for-byte files. Full original JSON, charts and configuration remain in local build output.
 
-官方依据：[源码与构建方法](https://github.com/QuantConnect/Lean)、[时间建模](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/periods)、[Crypto数据格式](https://www.quantconnect.com/docs/v2/lean-engine/data-format/crypto)。LEAN采用Apache 2.0许可证；官方源码和二进制未复制进本协作仓库。
+Official references: [source and build instructions](https://github.com/QuantConnect/Lean), [time modelling](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/periods), [Crypto data format](https://www.quantconnect.com/docs/v2/lean-engine/data-format/crypto). LEAN is Apache 2.0 licensed; official source and binaries are not copied into this repository.

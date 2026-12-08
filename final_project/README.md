@@ -1,14 +1,14 @@
-# 三个候选策略：怎样运行和阅读
+# Three candidate strategies: running and interpreting the studies
 
-这三个策略现在作为研究工具的演示与验收案例：检查规则、信号、交易、结果分析和版本记录。下列收益表用于检验分析输出，不以选出最高收益策略作为项目目标。工具范围见[当前功能清单](../docs/项目功能清单.md)。
+These strategies are demonstration and acceptance cases for the research tooling: rules, signals, trades, result analysis and version records. The return tables validate analytical output; selecting the highest-return strategy is not the project objective. See the [current capability inventory](../docs/project-capabilities.md).
 
-我们用 MA60 作均线入门案例，EMA20 作较快的趋势对照，Williams14 作区间位置信号对照。每个策略单独回测 BTC/ETH，共享初始现金 10000 USDT。策略之间没有合并资金。
+MA60 is the introductory moving-average case, EMA20 a faster trend comparison, and Williams14 a range-position signal comparison. Each strategy separately backtests BTC/ETH with shared initial cash of 10000 USDT. Cash is not pooled across strategies.
 
-先看[三案例结果表](cases/three_cases.md)：包括全期收益、回撤、相对基准收益差，以及各市场状态的仓位、价格和费用贡献。表格由脚本生成，不手工填写数字。
+Start with the [three-case results](cases/three_cases.md): full-period return, drawdown, return difference versus the benchmark, and exposure, price and fee contributions by market regime. Scripts generate the tables; numbers are not entered manually.
 
-## 一条命令重建
+## Rebuild from commands
 
-从仓库根目录运行：
+Run from the repository root:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -16,44 +16,44 @@ python final_project/build_cases.py
 python final_project/independent_replay.py
 ```
 
-脚本使用仓库里的原始成交文件，保留同时间戳内的成交顺序，逐笔核对现金、手续费和成交开盘价，再重建每日净值。随后为三个案例运行相同的市场状态分析，生成结果表。任何核对失败都会停止。
+The script uses the original trade files, preserves fill order within each timestamp, checks cash, fees and fill opening prices trade by trade, then rebuilds daily NAV. It applies the same regime analysis to all three cases and generates the results table. Any failed check stops execution.
 
-第二条命令先从行情和配置独立计算三种指标、信号和成交，然后读取原账本比较。三组日期、币种、方向、数量、价格和费用逐笔一致，现金与每日净值误差小于 2e-11。结果在 `cases/independent_validation.json`；失败会报错退出。它不等同于重新编译运行 Argo 或执行完整 Go 测试。
+The second command independently computes indicators, signals and fills from prices and configuration before reading the original ledger for comparison. Dates, assets, sides, quantities, prices and fees match trade by trade in all three cases; cash and daily NAV errors are below 2e-11. Results are in `cases/independent_validation.json`; failures exit with an error. This does not recompile/run Argo or execute its full Go test suite.
 
-EMA20 采用当前 Argo 的具体初始化规则：历史不足 60 根时，退回最近 20 根的简单平均；历史达到 60 根后，从最近 60 根的前 20 根简单平均开始递推。这个有限窗口 EMA 与通常从整个历史持续递推的 EMA 可能不同。Williams14 用最近 14 根最高价和最低价计算 %R，低于 −80 买、高于 −20 卖。
+EMA20 follows the current Argo initialisation rule: with fewer than 60 historical bars it falls back to the latest 20-bar simple average; with at least 60 bars it starts from the first 20-bar simple average within the latest 60 bars and recurses. This finite-window EMA can differ from an EMA recursively updated over the entire history. Williams14 computes %R from the latest 14-bar high and low, buying below -80 and selling above -20.
 
-## 目录
+## Directory guide
 
-| 文件或目录 | 用途 |
+| File or directory | Purpose |
 |---|---|
-| `input/btc_eth_daily.parquet` | 同一份 BTC/ETH 日线，2022-01-01 至 2026-10-31 |
-| `input/ledgers/` | 三份原始成交账本、指标配置、引擎配置及策略源码快照 |
-| `build_cases.py` | 重放账本，生成 v2 审计包，再调用分析和汇总 |
-| `regime_analysis.py` | 同口径基准、状态划分、仓位与价格/费用拆分 |
-| `independent_replay.py` | 不读取成交结果生成信号与交易，之后与原账本及净值比较 |
-| `cases/{策略}/` | 各策略的审计包、汇总和逐日结果 |
-| `cases/summarize_cases.py` | 把三个分析 JSON 汇成可读表格 |
-| `input/reference_v2.py` | 最初 MA60 参考实现原件，含本机路径，供哈希追溯 |
-| `output/` | 原 MA60 v1 包对应的分析输出，保留供对照；新结果以 `cases/` 为准 |
+| `input/btc_eth_daily.parquet` | Shared BTC/ETH daily bars, 2022-01-01 to 2026-10-31 |
+| `input/ledgers/` | Three original trade ledgers, indicator/engine configurations and strategy source snapshots |
+| `build_cases.py` | Replays ledgers, creates v2 audit packages, then runs analysis and summaries |
+| `regime_analysis.py` | Consistent benchmark, regime labels, exposure and price/fee decomposition |
+| `independent_replay.py` | Generates signals and trades before reading fills, then compares original ledgers and NAV |
+| `cases/{strategy}/` | Per-strategy audit packages, summaries and daily results |
+| `cases/summarize_cases.py` | Converts three analysis JSON files into readable tables |
+| `input/reference_v2.py` | Original MA60 reference implementation, including local paths, retained for hash traceability |
+| `output/` | Analysis for the original MA60 v1 package, retained for comparison; use `cases/` for newer results |
 
-## 基准与超额收益
+## Benchmark and excess returns
 
-基准是最初资金 BTC/ETH 各半、首日开盘扣除 0.1% 买入费、之后持有。它是自建基准，不是正式指数，权重会随价格漂移。策略成交同样按每边 0.1% 计费。
+The custom benchmark allocates half the initial capital to BTC and half to ETH, buys at the first-day open with a 0.1% entry fee, then holds. It is not an official index; weights drift with prices. Strategy fills also incur 0.1% on each side.
 
-结果表同时列“策略累计收益减基准累计收益”（百分点），以及“策略期末财富除以基准期末财富再减一”。两个值含义不同，均不能直接叫风险调整后的 alpha。分状态另列策略与基准的平均日收益差。
+The results show both strategy cumulative return minus benchmark cumulative return (percentage points), and strategy ending wealth divided by benchmark ending wealth minus one. These have different meanings and neither is risk-adjusted alpha. Regime tables also report the mean daily strategy-minus-benchmark return.
 
-## 市场状态与敞口怎么读
+## Reading market regimes and exposure
 
-当天用前一天已知的 BTC 过去 30 天涨跌划分状态：超过 +10% 为上涨，低于 −10% 为下跌，其余震荡。前 31 天不分类。因此“下跌”指近期下跌后的交易日，不是完整熊市；基准在这些日子可能出现反弹。
+Each day uses the previous day's known BTC trailing 30-day return: above +10% is rising, below -10% falling, otherwise sideways. The first 31 days are unclassified. Falling thus means days following a recent decline, rather than an entire bear market; the benchmark can rebound on these days.
 
-开盘有效敞口是开盘成交后持仓市值除以上日净值。单位敞口指标用状态内每日收益或费用之和，除以每日敞口之和；分母很小时数值会放大。它能帮助理解仓位和成本，但不同币种权重和择时仍混在其中，不是纯信号效应。
+Effective opening exposure is position value after opening fills divided by previous-day NAV. Per-unit-exposure metrics divide regime sums of daily return or fees by the sum of daily exposure; small denominators amplify ratios. They help interpret allocation and costs, but still mix asset weights and timing rather than isolating signal effects.
 
-## 审计包版本
+## Audit package versions
 
-`cases/` 的 v2 包补入了指标、仓位参数和来源文件哈希，完整文件哈希与根目录 `audit/` 的 MA60 v1 包不同。重建后的 MA60 成交及净值 Merkle root 应仍与原包一致。三份 v2 包已在 chainlab 存证，原文件与篡改副本核验均符合预期；凭据及记录见 [测试网结果](../docs/chainlab-results.md)。
+The v2 packages in `cases/` add indicator/allocation parameters and source hashes; their full-file hashes differ from the MA60 v1 package under root `audit/`. Rebuilt MA60 fills and NAV Merkle roots should still match the original package. All three v2 packages were registered on chainlab and tested with originals and tampered copies; receipts and records are in the [testnet results](../docs/chainlab-results.md).
 
-引擎提交号在新包中标为历史记录所报版本，尚未从该提交在本仓库重新运行。Python 重放已对齐现有账本，但没有替代对引擎构建版本与 Go 测试的核实；由 PR 2 继续补齐。
+The engine commit in the new packages is labelled as the version reported by historical records; that commit has not been rerun in this repository. Python replay matches existing ledgers but does not replace verification of engine build provenance and Go tests; PR 2 continues that work.
 
-## 扩展研究入口
+## Extended research entry points
 
-七策略原始账本和统计快照位于 `input/saved_runs/`，运行方法见该目录 README。IC、Rank IC 和分组收益的脚本为 `qiyuan_signal_ic.py`，结果及方法见 [IC 研究](diagnostics/signal_ic/README.md)。两项研究都使用现有冻结行情，单独写入新的输出目录。
+Original ledgers and statistics snapshots for seven strategies are in `input/saved_runs/`; see its README for commands. The IC, Rank IC and grouped-return script is `qiyuan_signal_ic.py`; results and methods are in the [IC study](diagnostics/signal_ic/README.md). Both studies use the existing frozen prices and write to separate new output directories.

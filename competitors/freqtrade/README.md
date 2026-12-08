@@ -1,66 +1,66 @@
-# Freqtrade 实测：把同样的研究任务实际做一遍
+# Freqtrade study: performing the same research tasks
 
-2026年11月30日，Windows 11 / Python 3.13.9 / Freqtrade 2026.10。具体依赖、命令、耗时、日志与结果在 [evidence/summary.json](evidence/summary.json)。只体验了命令行，没有体验网页界面，也没有实盘或模拟盘交易。
+November 30, 2026; Windows 11 / Python 3.13.9 / Freqtrade 2026.10. Dependencies, commands, timings, logs and results are in [evidence/summary.json](evidence/summary.json). Only the CLI was tested; the web interface, live trading and paper trading were not tested.
 
-## 结论先说
+## Findings
 
-Freqtrade 已经把回测、多个策略的比较、交易信号分析、运行记录和检查工具做得比较完整。我们不能把这些泛称为独有创新。
+Freqtrade already offers substantial backtesting, multi-strategy comparison, trade-signal analysis, run records and checks. These generic capabilities are not unique innovations of our project.
 
-我们仍有实际工作可做：把经过核对的计算修正接回 Argo；按统一口径解释案例结果；增加收益集中度等诊断；把实验输入、计算检查和交付版本核验连起来。这是针对 Argo 的具体流程改进，不是证明全面超过 Freqtrade。
+Our work remains specific: integrate verified calculation fixes into Argo, explain case results using consistent conventions, add diagnostics such as profit concentration, and connect inputs, calculation checks and delivery-version verification. These improve the Argo workflow without establishing overall superiority over Freqtrade.
 
-## 实际跑了什么
+## Tasks performed
 
-使用本项目原有 BTC/ETH 日线，每币1765根。原行情SHA-256为 `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`，转换为原生feather格式，没有另抓价格。回测日期为2022-03-02至2026-10-31；初始10000 USDT，单边费用0.1%，现货、最多同时持有两个币。策略按完整日线产生信号，使用原生成交逻辑。
+The study uses the project's existing BTC/ETH daily bars, 1765 per asset. Original price SHA-256: `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`. Data was converted to native feather format without fetching replacement prices. Backtest dates: 2022-03-02 to 2026-10-31; initial capital 10000 USDT, 0.1% fee per side, spot trading, at most two simultaneous asset positions. Strategies generate signals from completed daily bars and use native execution logic.
 
-| 任务 | 操作与实际输出 | 结果 |
+| Task | Action and observed output | Result |
 |---|---|---|
-| 比较策略 | 一次运行MA60、MA20、原生EMA20，导出比较表 | 已完成 |
-| 年度统计 | `--breakdown year` 列出年度平仓损益、笔数、胜负、盈亏因子 | 已完成；不是逐日盯市年度收益 |
-| 检查交易 | 单独导出MA60信号，再用 `backtesting-analysis` 获取进出场指标 | 83个交易回合；[原生CSV](evidence/ma60-indicators.csv) |
-| 重看历史实验 | `backtesting-show` 重新读取结果，无需重跑 | 已完成 |
-| 运行记录 | 结果附run_id、备注、策略源码和清理后的配置 | 已检查实际ZIP内容及元数据 |
-| 前视检查 | MA60抽查10个交易样本 | 未发现偏差；不是穷尽证明 |
-| 预热检查 | 原生EMA20使用20/60/120/240根历史 | 末根指标偏差约0.420%/0.010%/−0.000%/0.000% |
+| Strategy comparison | Run MA60, MA20 and native EMA20 together; export comparison table | Completed |
+| Annual statistics | `--breakdown year` reports annual realised profit/loss, counts, wins/losses and profit factor | Completed; not daily mark-to-market annual returns |
+| Trade inspection | Export MA60 signals separately, then use `backtesting-analysis` for entry/exit indicators | 83 round trips; [native CSV](evidence/ma60-indicators.csv) |
+| Historical results | `backtesting-show` reloads results without rerunning | Completed |
+| Run records | Outputs include run_id, notes, strategy source and sanitised configuration | ZIP contents and metadata inspected |
+| Lookahead check | MA60 sample of 10 trades | No bias detected in the sample; not exhaustive proof |
+| Warmup check | Native EMA20 with 20/60/120/240 historical bars | Last-bar indicator differences approximately 0.420%/0.010%/-0.000%/0.000% |
 
-EMA检查的基准是该命令使用完整给定历史算出的末根指标；显示值经过舍入。零附近不等于全路径完全一致，也不直接说明交易受不受影响。这里的EMA用原生TA-Lib计算，**没有复刻Argo的有限窗口回退规则**。
+The EMA reference is the final indicator computed by that command using the full supplied history; displayed values are rounded. Values near zero do not prove identical paths or unchanged trades. EMA here uses native TA-Lib and **does not reproduce Argo's finite-window fallback rule**.
 
-### 一笔交易能看到什么
+### Inspecting one trade
 
-MA60的BTC例子：2022-03-02收盘43892.98，MA60约40913.12；原生记录显示2022-03-03以43892.99买入，2022-03-05以39148.65卖出。分析CSV把这笔交易与进场、出场信号K线的均线和价格关联起来。
+MA60 BTC example: 2022-03-02 close 43892.98, MA60 approximately 40913.12; native records show a buy on 2022-03-03 at 43892.99 and a sell on 2022-03-05 at 39148.65. The analysis CSV links this trade to moving averages and prices on its entry/exit signal bars.
 
-这说明“能追查一笔交易的指标与信号”已有成熟实现，我们应该借鉴，并说明自己的CLI是Argo使用流程中的辅助入口。
+Indicator and signal tracing for individual trades already has mature implementations. Our CLI is an auxiliary entry point within the Argo workflow.
 
-## 收益仅用于确认跑出了结果
+## Returns confirm output generation only
 
-| 原生例子 | 交易回合数 | 累计收益 | 已平仓交易口径回撤 | 原生钱包口径回撤 |
+| Native case | Round trips | Cumulative return | Closed-trade drawdown | Native-wallet drawdown |
 |---|---:|---:|---:|---:|
 | MA60 | 83 | +117.05% | −21.20% | −29.20% |
 | MA20 | 189 | +30.23% | −22.93% | −26.73% |
 | EMA20 | 194 | +68.98% | −18.32% | −25.29% |
 
-两列回撤来自原生报告的不同字段。不要把第一列直接拿去与我们按每日收盘市值重建的回撤比较。原生钱包统计也需要先明确记录时点，不能仅因名称相似便视作同一口径。
+The two drawdown columns come from different native report fields. The first cannot be directly compared with our daily-close mark-to-market reconstruction. Native-wallet sampling times also need to be established before treating similarly named metrics as equivalent.
 
-这些数不能拿来与Argo的+114.28%等结果评高低。开始日期、预热、下单数量确定时点、交易所精度、同时下单处理、期末强平等规则并未逐项对齐；83回合也不是83笔订单。我们自己的Argo案例中，168笔成交组成84个完整回合。
+These figures cannot rank performance against Argo's +114.28% or other results. Start dates, warmup, quantity determination times, exchange precision, simultaneous-order handling and forced closing were not aligned rule by rule; 83 round trips are not 83 orders. Our Argo case has 168 fills forming 84 complete round trips.
 
-报告中的 `Market change` 约+26.64%，也不能直接替换我们扣费、同起点的组合买入持有基准。
+The report's `Market change` of approximately +26.64% also cannot replace our fee-adjusted portfolio buy-and-hold benchmark with the same starting point.
 
-### 额外算了一个我们关心的诊断
+### An additional diagnostic
 
-从原生交易JSON计算MA60前五个盈利回合，占总净利润约105.36%。这项是**我们根据导出交易额外计算的**，不是本次运行中发现的原生按钮。它说明“利润是否依赖少数交易”在另一个工具的结果中同样值得检查。
+We computed MA60's five most profitable round trips from the native trade JSON; they represent approximately 105.36% of total net profit. This is **our calculation from exported trades**, rather than a native button observed in this run. Dependence on a small number of trades is worth examining in other tools as well.
 
-未在本次使用的命令中看到某个诊断，不等于Freqtrade所有插件、Notebook或社区工具都没有它。
+A diagnostic absent from the commands used here may still exist in Freqtrade plugins, notebooks or community tools.
 
-## 实际遇到的阻碍
+## Issues encountered
 
-1. **安装与网络**：本机pip安装多次停滞；最终用uv在隔离环境安装成功。Binance主域名返回451，改用官方市场数据专用域名读取公开交易规则。没有交易密钥。交易规则是当前取得的，没有重建历史规则。
-2. **命令参数不同**：分析、展示命令不接受回测命令的全部策略参数，需分别看help，不能直接套用。
-3. **多个策略导出同名CSV**：本次多策略分析依次写 `group_0.csv`、`indicators.csv`，后一个覆盖前一个。我们改为单独回测、分析MA60，再核对CSV的83行及首笔MA60值。未修改竞品源码。
-4. **已有前视CSV追加失败**：在本次pandas 3.1.1环境，重复输出到已有CSV时出现字符串/浮点列类型冲突。[失败原始日志](evidence/lookahead-existing-csv-failure.log)已保留。每次改用新文件名后通过；没有证明其他版本都有这个问题。
-5. **不能只信退出0**：首次配置校验失败和命令参数错误时，观测到模块入口仍退出0。因此脚本还检查错误日志和实际产物。前几次失败没有算成通过。
+1. **Installation and network**: local pip installs repeatedly stalled; uv eventually installed successfully in an isolated environment. Binance's main domain returned 451; the official market-data-only domain supplied public trading rules. No trading key was used. Rules were fetched currently, rather than reconstructed historically.
+2. **Command arguments**: analysis and display commands do not accept every backtest strategy argument. Their help must be checked separately.
+3. **CSV filename collisions**: multi-strategy analysis wrote `group_0.csv` and `indicators.csv` sequentially, overwriting earlier output. We backtested and analysed MA60 separately and checked the CSV's 83 rows and first MA60 value. Competitor source was unchanged.
+4. **Appending to an existing lookahead CSV failed**: pandas 3.1.1 produced a string/float column-type conflict on repeated output. The [failure log](evidence/lookahead-existing-csv-failure.log) is retained. Using a new filename passed; other versions were not established to have this issue.
+5. **Exit 0 alone was insufficient**: initial configuration-validation and argument errors still returned 0 from the module entry point. The runner also checks error logs and actual outputs. Earlier failures were not counted as passes.
 
-## 如何重跑
+## Reproduce
 
-从仓库根目录执行。以下使用独立环境，避免Freqtrade的pandas版本与本项目依赖范围相冲突。
+Run from the repository root. The isolated environment below avoids conflicts between Freqtrade's pandas version and this project's dependency range.
 
 ```powershell
 python competitors/freqtrade/prepare.py
@@ -70,16 +70,16 @@ uv pip install --python build/freqtrade-env/Scripts/python.exe freqtrade==2026.1
 python competitors/freqtrade/collect_evidence.py
 ```
 
-第一条转换需要本项目requirements中的pandas/pyarrow。完整本机依赖见 [Windows环境快照](evidence/requirements-windows.txt)，不保证直接适用于Linux/macOS。本机网络故障的处理只在安装、回测子进程内进行，没有修改系统代理。
+The first conversion command needs pandas/pyarrow from this project's requirements. See the [Windows environment snapshot](evidence/requirements-windows.txt); direct Linux/macOS compatibility is not guaranteed. Local network workarounds were confined to installation/backtest subprocesses; system proxy settings were unchanged.
 
-运行器每次使用新的前视结果文件名；失败后可加 `--retry-failed` 只重试失败任务，报告会保留此前失败状态。原始大文件留在 `build/freqtrade-study/`，仓库保存可读日志、CSV与摘要。CSV和日志是原生输出；`summary.json`及其中集中度是我们的整理。
+Each run uses a new lookahead output filename. After failure, `--retry-failed` retries only failed tasks and retains prior failure states. Large raw outputs remain under `build/freqtrade-study/`; the repository stores readable logs, CSVs and summaries. CSVs and logs are native outputs; `summary.json` and its concentration metric are our compilation.
 
-## 对我们项目的取舍建议
+## Implications for our project
 
-- **复用已有能力**：交易明细、年度统计、基础指标、记录与导出，别重新包装成行业空白。
-- **优先做好本地修正与独立验证**：信号、成交、费用、资金和精度的证据要能跟着一个真实Argo运行走。
-- **分析侧做具体问题**：利润集中在哪几笔、哪一年；仓位不同解释了多少差异；费用影响多大。每个数字写明口径，不用模糊的“可信收益”。
-- **让交付核验接上同一次实验**：输入版本、实际构建、结果与凭据能对应。链上匹配与计算正确仍分开显示。
-- **其他工具另列范围**：后续已补[QuantConnect/LEAN本地实测](../quantconnect/README.md)，但没有体验云端IDE，不把两者混为一谈。
+- **Reuse established capabilities**: trade details, annual statistics, basic indicators, records and exports are already available.
+- **Prioritise local fixes and independent verification**: evidence for signals, fills, fees, cash and precision should follow a real Argo run.
+- **Ask concrete analytical questions**: which trades or years drive profit, how much allocation explains, and how fees matter. State each metric's convention precisely.
+- **Link delivery verification to the same experiment**: align input versions, actual builds, results and receipts. Display blockchain matching separately from computational correctness.
+- **Distinguish other tools' tested scope**: the later [QuantConnect/LEAN local study](../quantconnect/README.md) does not cover its cloud IDE.
 
-官方参考：[回测与导出](https://www.freqtrade.io/en/stable/backtesting/)、[信号分析](https://www.freqtrade.io/en/stable/advanced-backtesting/)、[前视检查](https://www.freqtrade.io/en/stable/lookahead-analysis/)、[预热检查](https://www.freqtrade.io/en/stable/recursive-analysis/)、[Binance公开市场数据域名](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md)。以上功能结论以本次版本实测为范围，文档网页会继续更新。
+Official references: [backtesting and export](https://www.freqtrade.io/en/stable/backtesting/), [signal analysis](https://www.freqtrade.io/en/stable/advanced-backtesting/), [lookahead analysis](https://www.freqtrade.io/en/stable/lookahead-analysis/), [recursive analysis](https://www.freqtrade.io/en/stable/recursive-analysis/), [Binance public market-data domain](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md). Findings concern the tested version; documentation pages can change.

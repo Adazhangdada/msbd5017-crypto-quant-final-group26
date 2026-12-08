@@ -1,45 +1,45 @@
-# 收益来源诊断 demo
+# Return attribution diagnostics demo
 
-打开 `index.html` 可在 MA60、EMA20、Williams14 间切换，查看实际保存账本的诊断结果。各策略也有独立 PNG，适合插入 PPT。它是可运行的外部分析原型，尚未接进 Argo 原生界面，不重新下单或回测。
+Open `index.html` to switch between MA60, EMA20 and Williams14 and inspect diagnostics of the saved ledgers. Separate PNGs are available for slides. This runnable external analysis prototype is not yet integrated into the native Argo interface and does not place orders or rerun backtests.
 
-## 重跑
+## Reproduce
 
-在仓库根目录执行：
+Run from the repository root:
 
 ```powershell
 python final_project/return_diagnostics.py
 python final_project/render_return_diagnostics.py
 ```
 
-输入为 `final_project/cases/<case>/audit_package.json`、`regime_daily.csv` 和原行情；输出 `return_diagnostics.json`、三张截图与本地查看页。输入必须先由原三案例流程生成。
+Inputs are `final_project/cases/<case>/audit_package.json`, `regime_daily.csv` and original prices; outputs are `return_diagnostics.json`, three screenshots and a local viewer. Generate inputs using the original three-case workflow first.
 
-## 展示什么
+## Displayed diagnostics
 
-- 逐年策略与统一买入持有基准：以前年末净值作分母，首年以10000初始资金作分母，包含每年第一个交易日；2026截至10月31日。
-- 盈利集中度：按已平仓回合净利润从高到低排序，报告前五笔占净利润和全部盈利回合利润的比例。
-- 账目核对：盈利回合 + 亏损回合 + 未平仓损益 = 期末账户利润；费用已扣，不能再扣一次。
-- 平均收盘仓位、收盘无仓天数与完整交易回合数。
-- 从2022年末重新观察已有净值路径，展示起点影响；不是重启账户的回测，也不是样本外。
+- Annual strategy and consistent buy-and-hold benchmark returns: denominator is previous year-end NAV, or initial capital 10000 in the first year. The first trading day of each year is included; 2026 ends on October 31.
+- Profit concentration: closed round trips ranked by net profit; top-five shares of net profit and of all profitable round-trip profits.
+- Reconciliation: profitable round trips + losing round trips + unrealised profit/loss = ending account profit. Fees are already deducted and must not be deducted again.
+- Mean closing exposure, days without closing positions and completed round-trip counts.
+- Rebased observation of the existing NAV path from end-2022, illustrating starting-point effects; this is neither a restarted-account backtest nor out-of-sample validation.
 
-当前只支持每币单笔建仓、全部平仓的三个案例。出现加仓或部分平仓会报错，需实现匹配规则后才支持。未平仓损益已计入总账户核对，不混入已平仓集中度。
+Only the three cases with one entry and full exit per asset are supported. Adding positions or partially closing them raises an error until matching rules are implemented. Unrealised profit/loss is included in account reconciliation, but excluded from closed-trade concentration.
 
-## 这次修正了什么
+## Corrections in this demo
 
-旧 `strategy_diagnosis.py` 的逐年算法漏掉各年第一天收益，且按绝对盈亏选“前N笔”。本 demo 另写明确口径并核对年度复利与期末净值。基准统一为首日初始各半、买入计费、之后不调仓；全期收益为+14.50%。
+The old `strategy_diagnosis.py` annual calculation omitted each year's first-day return and selected top-N trades by absolute profit/loss. This demo defines conventions separately and checks compounded annual returns against ending NAV. The consistent benchmark starts half in each asset, charges entry fees and never rebalances; full-period return is +14.50%.
 
-MA60 前五笔盈利回合约11792.55 USDT，占已平仓净利润103.19%、占全部盈利回合利润53.75%；其他79回合合计约-364.48 USDT。这是损益集中度，不是“删除五笔后策略收益约-3%”，因为删除交易会改变后续共享现金与数量。
+MA60's five most profitable round trips total approximately 11792.55 USDT, representing 103.19% of closed net profit and 53.75% of all profitable round-trip profits; the other 79 round trips total approximately -364.48 USDT. This measures concentration, rather than estimating return after removing five trades at about -3%: deleting trades changes subsequent shared cash and quantities.
 
-2022、2025、2026年MA60均领先基准，2023、2024年落后。年度收益差不能相加，也不能断言全部累计超额来自2022。现有路径从2022年末重置观察起点后，MA60约+192.87%、基准约+235.47%；不是独立重跑。
+MA60 outperformed the benchmark in 2022, 2025 and 2026 and underperformed in 2023 and 2024. Annual return differences cannot be added or establish that all cumulative excess came from 2022. Rebasing the existing path at end-2022 gives approximately +192.87% for MA60 and +235.47% for the benchmark; this is not an independent rerun.
 
-## 老师邮件怎样指导后续
+## Follow-up guided by instructor feedback
 
-老师认可的是建立在 Argo 上的计算修复、独立重放和审计包工具；用户价值是减少审核者人工核对，原包通过/修改失败给出了具体证据。他没有将发现高收益策略列为主线，也没有要求改成全新因子平台。
+The instructor recognised calculation fixes, independent replay and audit-package tools built on Argo. Their user value is less manual checking; passing originals and failing modified packages supply concrete evidence. Finding a high-return strategy was not the main objective, and a new factor platform was not requested.
 
-他明确提出四项后续：接入 Argo 工作流程、自动检查源文件、扩大测试集、实际体验竞品。对应本 demo：
+Four follow-ups were specified: integration into the Argo workflow, automatic source-file checks, broader tests and hands-on competitor studies. For this demo, these mean:
 
-1. 在已有结果页面增加诊断入口，自动读取当前运行数据，避免手动找文件。
-2. 自动验证分析使用的代码、WASM、配置、行情、账本与登记版本相符。
-3. 除三个现有案例，补新规则、边界、参数和新时段验证；区分计算测试与策略有效性研究。
-4. 用相同任务实际比较其他工具，不仅查网页画功能表。
+1. Add a diagnostic entry to the existing results page that reads the current run automatically, avoiding manual file selection.
+2. Automatically verify that code, WASM, configuration, prices and ledgers used in analysis match the registered version.
+3. Extend beyond the three cases with new rules, boundaries, parameters and periods; distinguish calculation tests from strategy-validity research.
+4. Perform the same tasks in other tools, rather than relying solely on website feature tables.
 
-收益来源诊断是帮助审核者解释结果的一项具体扩展，不代替上述四项验收，也不能由集中度高直接断言策略无价值。
+Return attribution helps reviewers explain results. It does not replace these four acceptance goals, and high concentration alone does not establish that a strategy lacks value.

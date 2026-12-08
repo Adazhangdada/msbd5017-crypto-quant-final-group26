@@ -1,17 +1,17 @@
-# 修改后的 Argo：源码交接
+# Modified Argo: source handover
 
-这是当前本地 Go 源码相对官方基线的差异，不是整套引擎，也不是已经公开的修复分支。
+This is the difference between local Go source and the official baseline, rather than a complete engine or published fix branch.
 
-- 官方基线：`5000407e138e3d38bfa98f3318e02dd4fdbcaa17`。
-- `argo-fixes.patch`：12个文件的差异，包括新增专项测试。
-- `changed-source.zip`：同一批修改后的源文件快照。
-- `manifest.json`：基线、文件路径和逐文件 SHA-256。
+- Official baseline: `5000407e138e3d38bfa98f3318e02dd4fdbcaa17`.
+- `argo-fixes.patch`: changes to 12 files, including new targeted tests.
+- `changed-source.zip`: snapshots of the same modified source files.
+- `manifest.json`: baseline, file paths and per-file SHA-256.
 
-来源为 `D:/argo_work/argo-trading`。旧纪要中的 `23f1418` 不应作为唯一获取入口；本次读到的本地 HEAD 仍为上述官方基线，实际文件另有修改。
+Source location: `D:/argo_work/argo-trading`. The `23f1418` mentioned in older notes is not a sufficient retrieval reference; local HEAD inspected here remains the official baseline above, with additional working-file changes.
 
-## 如何获取完整工程
+## Obtain the complete project
 
-在独立目录克隆官方项目，固定基线，再应用本补丁。路径按自己电脑调整：
+Clone the official project separately, pin the baseline and apply this patch. Adjust paths for your machine:
 
 ```bash
 git clone https://github.com/rxtech-lab/argo-trading.git argo-group27
@@ -21,7 +21,7 @@ git apply --check /path/to/argo-fixes.patch
 git apply /path/to/argo-fixes.patch
 ```
 
-本次已在隔离的基线文件上执行补丁适用性检查，通过。**这不等于新电脑构建通过，也不等于重新验证完整测试。**依赖生成、工具链和 WASM 夹具仍按官方开发流程准备。之后执行关键包测试，再做完整检查：
+Patch applicability passed on isolated baseline files. **This does not establish a successful fresh-machine build or repeat full-test validation.** Prepare generated dependencies, toolchain and WASM fixtures using the official development workflow. Run targeted package tests, followed by full checks:
 
 ```bash
 go test ./internal/backtest/engine/engine_v1 ./internal/indicator ./internal/utils
@@ -29,14 +29,14 @@ make -C e2e/backtest/wasm build
 go test ./...
 ```
 
-需安装项目要求的 Go 工具链和官方生成依赖；若缺 mocks/SDK，先按官方说明执行 setup 与 make generate。记录命令、退出码、平台、源码状态和日志，不以一条历史提交号代替构建证据。
+Install the required Go toolchain and generated dependencies. If mocks/SDK are absent, follow official setup and make generate instructions first. Record commands, exit codes, platform, source state and logs; a historical commit ID alone is not build evidence.
 
-补丁还包含 MA、WASM API 和测试调用等关联差异。不要把12个文件全部称为独立 bug；由工程复核确认需要保留的改动，再提交成可获取分支并运行测试。
+The patch also includes related MA, WASM API and test-call differences. The 12 files are not 12 independent bugs. Engineering review should confirm retained changes before publishing a retrievable branch and running tests.
 
-## 三个工程的关系
+## Relationship between the three projects
 
-1. `argo-group27`：Go 引擎与修复，负责真正产生交易。
-2. 本协作仓库：策略快照、保存的行情/账本、Python 重放、结果诊断与审计包。
-3. 同学的 Hardhat 工程：合约、部署、链上登记与验证。
+1. `argo-group27`: Go engine and fixes that actually generate trades.
+2. This collaboration repository: strategy snapshots, saved prices/ledgers, Python replay, diagnostics and audit packages.
+3. The teammate's Hardhat project: contracts, deployment, blockchain registration and verification.
 
-仅运行协作仓库的 Python 脚本不会重新运行 Go 引擎。最终应把这三个入口接起来，并让同学在新环境复核。
+Running Python scripts here does not rerun the Go engine. The final workflow should connect these three entry points and be reviewed by a teammate in a fresh environment.

@@ -1,13 +1,13 @@
-# 竞品实测入口
+# Hands-on competitor studies
 
-这是实际完成研究任务后的记录，不是功能宣传表，也不是收益率排行榜。
+These records document completed research tasks, rather than a feature brochure or return ranking.
 
-| 工具 | 本轮重点 | 报告 |
+| Tool | Study focus | Report |
 |---|---|---|
-| Freqtrade 2026.10 | 原生命令行回测、信号追查、运行记录、前视与EMA预热检查 | [实测与日志](freqtrade/README.md) |
-| vectorbt社区版1.2.2 | 多资产共享资金、批量参数、账户与敞口、成本变化和图表 | [实测与导出结果](vectorbt/README.md) |
-| QuantConnect / LEAN | 官方开源引擎本地编译、原生Crypto账户、成交/统计/Object Store；云端IDE未测 | [实测、费用与时间口径](quantconnect/README.md) |
+| Freqtrade 2026.10 | Native CLI backtesting, signal tracing, run records, lookahead and EMA warmup checks | [Study and logs](freqtrade/README.md) |
+| vectorbt community edition 1.2.2 | Shared multi-asset cash, parameter batches, accounts and exposure, costs and charts | [Study and exported results](vectorbt/README.md) |
+| QuantConnect / LEAN | Local build of the official open-source engine, native Crypto accounts, fills/statistics/Object Store; cloud IDE untested | [Study, fees and timing conventions](quantconnect/README.md) |
 
-我们使用同一份原始行情，但没有把三个工具的起点、精度、资金分配和结束处理等规则逐项统一，因此不比较其收益率高低或速度排名。QuantConnect这一项指本地LEAN引擎，不代表体验了其云端产品。
+The studies use the same original market data, but starting points, precision, allocation and end-of-period handling were not aligned rule by rule. Returns and execution speeds therefore are not ranked. The QuantConnect study covers local LEAN, rather than its cloud product.
 
-对本项目的取舍：基础分析与记录能力已有成熟实现。优先把具体计算修正、独立重放、诊断解释和交付核验接到Argo的一次真实运行中；不要把通用指标或简单打包当作独有创新。
+Implications for this project: analysis and recordkeeping already have mature implementations. Prioritise connecting calculation fixes, independent replay, diagnostic explanations and delivery verification to a real Argo run; generic indicators and simple packaging are not unique innovations.

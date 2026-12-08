@@ -1,84 +1,84 @@
-# vectorbt 实测：批量研究、共享资金与结果分析
+# vectorbt study: parameter batches, shared cash and analysis
 
-2026年11月30日，Windows 11 / Python 3.13.9 / vectorbt社区版1.2.2。没有使用PRO功能，也没有连接交易所、账户或在线行情。完整配置、版本和检查结果见 [summary.json](evidence/summary.json)。
+November 30, 2026; Windows 11 / Python 3.13.9 / vectorbt community edition 1.2.2. No PRO features, exchanges, accounts or online prices were used. Configuration, versions and check results are in [summary.json](evidence/summary.json).
 
-## 结论
+## Findings
 
-vectorbt更接近一套用Python组织研究的工具库。它已经支持批量参数计算、多资产共享资金、成交与手续费记录、每日净值、敞口和交互图表。相比Freqtrade，更需要研究者自己明确数据、信号时点和实验分组；它也允许把不合理的假设写进回测。
+vectorbt is a Python research library supporting parameter batches, shared multi-asset cash, fill/fee records, daily NAV, exposure and interactive charts. Compared with Freqtrade, researchers must define more of the data, signal timing and grouping conventions themselves; unreasonable assumptions can also be encoded.
 
-因此，我们应把贡献写成针对Argo的具体修正、流程集成和核查证据。仓位、成本、参数分析本身不是行业空白。
+Our contribution is therefore specific Argo fixes, workflow integration and verification evidence. Allocation, cost and parameter analysis already exist in the field.
 
-## 真正跑过的任务
+## Tasks performed
 
-| 任务 | 原生接口与实际结果 |
+| Task | Native interface and observed result |
 |---|---|
-| 指标与参数比较 | `MA.run` + `Portfolio.from_signals`：MA54/60/66/75四组实验 |
-| 多资产共享资金 | 每组BTC、ETH共用10000 USDT；四组之间各自独立 |
-| 成交与账户 | 导出订单、日志、现金与每日净值；用订单重新加减现金和持仓后，净值最大差约7.28e-12 |
-| 标准分析 | `stats`、`gross_exposure`、费用、回撤和交易统计均已运行 |
-| 成本变化 | 同一MA60分别用单边10/20/40bp费用 |
-| 先后顺序 | 相同信号分别先处理BTC、ETH，实际仓位与收益不同 |
-| 保存与重开 | 保存Portfolio对象后读取，每日净值一致 |
-| 交互图 | 原生 `plot` 导出净值、现金、敞口HTML，在本机 `build/vectorbt-study/ma60-native.html` |
-| 信号时点 | 用三根K线演示不延后与延后一根的成交区别 |
+| Indicators and parameters | `MA.run` + `Portfolio.from_signals`: MA54/60/66/75, four experiments |
+| Shared multi-asset cash | BTC/ETH share 10000 USDT within each group; the four groups are independent |
+| Fills and accounts | Export orders, logs, cash and daily NAV; reconstruct cash/holdings from orders, maximum NAV difference approximately 7.28e-12 |
+| Standard analysis | Executed `stats`, `gross_exposure`, fee, drawdown and trade statistics |
+| Cost sensitivity | Same MA60 with fees of 10/20/40bp per side |
+| Processing order | Process BTC first or ETH first with identical signals; positions and returns differ |
+| Save and reload | Save/reload Portfolio object; daily NAV matches |
+| Interactive chart | Native `plot` exports NAV, cash and exposure HTML to local `build/vectorbt-study/ma60-native.html` |
+| Signal timing | Three-bar example contrasts unshifted signals with a one-bar shift |
 
-现金和净值检查是“给定原生成交后重算账户”，不是从行情独立生成相同成交。不要把它等同于我们此前对Argo三个固定案例做的独立重放。
+Cash/NAV checks reconstruct accounts given native fills; they do not independently generate the same fills from prices. This differs from the independent replay of our three fixed Argo cases.
 
-## 统一了哪些条件
+## Aligned conditions
 
-仍用项目原有BTC/ETH日线，原文件SHA-256为 `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`。
+The study uses the project's original BTC/ETH daily bars, SHA-256 `cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610`.
 
-指标使用前面的历史预热，所有参数组都从2022-03-17空仓开始，到2026-10-31结束，共1690个日频观察。收盘产生信号，延后一根，在下一根开盘成交；每天按收盘价计值。可用现金的45%用于每次买入，按原生百分比下单规则含费计算；无杠杆、滑点或交易所最小数量限制，期末不强制卖出。
+Indicators warm up on preceding history. All parameter groups start flat on 2022-03-17 and end on 2026-10-31, with 1690 daily observations. Close-based signals are shifted one bar for next-open fills; valuation is at daily close. Each buy uses 45% of available cash under native percentage sizing inclusive of fees. No leverage, slippage, exchange minimum quantity or forced final sale is modelled.
 
-基准由我们**另外用原生引擎建立**：同一起点按开盘价等额买入BTC与ETH，初始费用计入资金预算，持有到末日收盘，不收未发生的卖出费。结果为+34.88%。它不是默认统计表的Benchmark，也不是风险调整后的alpha。
+We **separately construct the benchmark using the native engine**: equal BTC/ETH allocation at the same initial open, entry fees included in the budget, held to final close with no unexecuted exit fee. Return is +34.88%. This is not the default statistics table's Benchmark or risk-adjusted alpha.
 
-## 参数结果
+## Parameter results
 
-| 周期 | 累计收益 | 每日净值回撤 | 成交笔数 | 平均收盘敞口 | 收盘无仓天数 |
+| Period | Cumulative return | Daily NAV drawdown | Fills | Mean closing exposure | Days flat at close |
 |---|---:|---:|---:|---:|---:|
 | MA54 | +147.45% | −27.49% | 156 | 38.07% | 705 |
 | MA60 | +134.75% | −29.15% | 162 | 38.68% | 688 |
 | MA66 | +97.79% | −30.29% | 160 | 38.93% | 673 |
 | MA75 | +70.59% | −36.77% | 150 | 39.57% | 662 |
 
-四个参数都在已看过的历史中运行，不能选出最好结果后称为样本外验证。周期变化的结果差异也提醒我们，不应该只交一条最好看的曲线。
+All four parameters were tested on already inspected history. Selecting the best result would not establish out-of-sample validity. Parameter sensitivity also supports reporting more than the most attractive curve.
 
-本次日期、仓位数量确定时点、数量精度等规则与Argo原案例不同，不能拿这里的+134.75%和原来的+114.28%判断哪个平台更好。这里162笔成交对应81个已平仓回合，不能混用笔数和回合数。
+Dates, quantity determination times and precision differ from the original Argo cases; +134.75% here versus +114.28% there cannot rank platforms. The 162 fills here correspond to 81 closed round trips; fill counts and round-trip counts are distinct.
 
-### 顺序确实影响结果
+### Processing order affects results
 
-MA60先处理BTC的累计收益为+134.75%，先处理ETH为+123.52%，差约11.23个百分点。两者信号、资金和费用相同。
+MA60 returns +134.75% with BTC first and +123.52% with ETH first, approximately 11.23 percentage points apart. Signals, initial cash and fees are identical.
 
-原因很具体：两个币同一时刻都要买时，第一个币先拿走可用现金的45%，第二个币只能拿剩余现金的45%。这属于资产分配规则，应该由产品和使用者明确，不宜藏在代码执行顺序里。
+When both assets buy simultaneously, the first takes 45% of available cash and the second takes 45% of the remainder. This is an allocation rule that the product and user should specify explicitly, rather than leaving it implicit in execution order.
 
-### 费用变化也能直接检查
+### Cost sensitivity
 
-MA60单边费用10/20/40bp时，累计收益分别为+134.75%/+121.83%/+98.11%。这是重新模拟后得到的结果，不是直接从原收益中减掉一笔费用。
+MA60 with fees of 10/20/40bp per side returns +134.75%/+121.83%/+98.11%. These are resimulated results, rather than fees subtracted directly from the original return.
 
-## 为什么要自己处理信号时点
+## Signal timing requires explicit modelling
 
-三根示例K线的开盘价为90、100、120，收盘价为90、110、105。第二天收盘才能知道：110大于MA2的100，应该买入。
+The three example bars have opens 90, 100, 120 and closes 90, 110, 105. Only at the second-day close is it known that 110 exceeds MA2=100 and produces a buy signal.
 
-- 把当天信号直接配上当天开盘价，原生引擎会在第二天按100买入。但决定交易时，这个价格已经过去了。
-- 将信号延后一根，原生引擎会在第三天按120买入，时点才对应。
+- Applying that day's signal to that day's open makes the native engine buy at 100 on day two, a price already in the past when the decision becomes available.
+- Shifting the signal one bar makes it buy at 120 on day three, aligning the timing.
 
-这不是vectorbt的bug，而是底层接口把建模责任交给调用者。官方文档也提醒，使用收盘信息生成信号时要向后移一根。对我们的启发是：Argo的执行方式、信号可知时间和成交价格应当一起说明，检查不能只看公式。
+This is not a vectorbt bug: the low-level interface delegates modelling responsibility to its caller. Official documentation also recommends shifting close-based signals. Argo's execution rules, signal availability and fill-price source should be specified together; formula checks alone are insufficient.
 
-## 演示与原始输出
+## Demonstration and outputs
 
-![用原生导出结果绘制的对照图](evidence/study-overview.png)
+![Comparison plotted from native exported results](evidence/study-overview.png)
 
-上图由我们用导出结果绘制，**不是vectorbt界面截图**。原生交互HTML留在本机build目录，重跑后会生成，可查看净值、现金与敞口。
+We plotted the figure from exported results; **it is not a vectorbt interface screenshot**. The native interactive HTML remains in local build output and is regenerated on rerun, showing NAV, cash and exposure.
 
-- [MA60原生统计](evidence/ma60-native-stats.csv)
-- [四组原生成交](evidence/native-orders.csv)
-- [MA60每日净值、现金与收盘敞口](evidence/ma60-daily.csv)
-- [原生日志样例](evidence/native-log-sample.csv)
-- [运行摘要](evidence/summary.json)
+- [MA60 native statistics](evidence/ma60-native-stats.csv)
+- [Native orders for four groups](evidence/native-orders.csv)
+- [MA60 daily NAV, cash and closing exposure](evidence/ma60-daily.csv)
+- [Native log sample](evidence/native-log-sample.csv)
+- [Run summary](evidence/summary.json)
 
-## 怎么重跑
+## Reproduce
 
-从仓库根目录运行，单独安装环境，避免改动本项目其他工具的依赖。
+Run from the repository root in a separate environment to avoid changing other project tools' dependencies.
 
 ```powershell
 python -m venv build/vectorbt-env
@@ -87,10 +87,10 @@ uv pip install --python build/vectorbt-env/Scripts/python.exe vectorbt==1.2.2 py
 & build/vectorbt-env/Scripts/python.exe competitors/vectorbt/render_results.py
 ```
 
-本机环境快照见 [requirements-windows.txt](evidence/requirements-windows.txt)。第一次运行可能需要Numba编译；本次记录的同进程热跑约0.07秒，不包含导入、分析及图表，也已有编译缓存，不能拿去与Freqtrade完整命令或Argo界面操作比速度。
+See [requirements-windows.txt](evidence/requirements-windows.txt) for the local environment snapshot. Initial execution can require Numba compilation. The recorded same-process warm run of approximately 0.07 seconds excludes imports, analysis and charts and already uses compiled caches; it cannot be compared with full Freqtrade commands or Argo UI operations.
 
-接入时遇到两处数据形状问题：指标输出带参数层，必须先核对、对应币种列；只剩一个分组时，部分统计返回标量。脚本已处理，不能把这些调用方式问题称为竞品计算缺陷。
+Integration encountered two data-shape issues: indicator outputs contain a parameter level requiring explicit asset-column alignment; some statistics become scalars with a single group. The script handles these caller-side issues; they are not competitor calculation defects.
 
-对象保存与读取适合本地恢复，不等于交付文件安全核验。本示例只读取自己刚写出的对象。没有测试它的全部功能、PRO版、实盘或自动前视检查；未测不等于没有。
+Saving/reloading objects supports local recovery rather than secure delivery verification. This example reads only its own newly written object. Full functionality, PRO, live trading and automatic lookahead checks were not tested; untested does not mean absent.
 
-官方参考：[Portfolio接口及收盘信号延后说明](https://vectorbt.dev/api/portfolio/base/)、[版本与社区版说明](https://pypi.org/project/vectorbt/1.2.2/)、[许可证](https://vectorbt.dev/terms/license/)。本次只安装调用，未把vectorbt源码复制到项目；其许可证为Apache 2.0附Commons Clause。
+Official references: [Portfolio API and shifting close-based signals](https://vectorbt.dev/api/portfolio/base/), [version and community edition](https://pypi.org/project/vectorbt/1.2.2/), [licence](https://vectorbt.dev/terms/license/). The library was installed and called without copying its source into this project; its licence is Apache 2.0 with the Commons Clause.
