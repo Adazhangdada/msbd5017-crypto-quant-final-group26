@@ -1,0 +1,3 @@
+# Optional signal-IC experiment; install alongside the workbench environment.
+-r requirements-workbench.txt
+scipy>=1.10,<2

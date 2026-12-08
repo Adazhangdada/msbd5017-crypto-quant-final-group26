@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "workbench_tests": {
+    "run": 136,
+    "passed": 134,
+    "skipped": 2,
+    "failed": 0
+  },
+  "reviewer_tests": {
+    "run": 39,
+    "passed": 32,
+    "skipped": 7,
+    "failed": 0
+  },
+  "contract_tests": {
+    "passed": 19,
+    "solidity_passed": 5,
+    "mocha_passed": 14,
+    "skipped": 2,
+    "failed": 0,
+    "network": "isolated simulated EVM"
+  },
+  "typescript_typecheck": "passed",
+  "solidity_compile": "passed (solc 0.8.34)",
+  "primary_independent_replay": {
+    "fills": 730,
+    "daily_nav_points": 5295,
+    "passed": true
+  },
+  "extended_cases": {
+    "cases": 7,
+    "fills": 1327,
+    "original_snapshots": 21,
+    "saved_evidence_exact_match": true
+  },
+  "ic": {
+    "comparisons": 18,
+    "dates_per_asset": 1685,
+    "bootstrap_resamples": 500,
+    "rank_and_pearson_match_saved_results": true
+  },
+  "approved_source_files": {
+    "checked": 60,
+    "unchanged": true
+  },
+  "reproducibility": "Two full case rebuilds and independent replays produced identical case output bytes. Historical v1 package integrity passed.",
+  "environment": "Existing local Python and JavaScript dependencies; not a fresh dependency installation. Hardhat used an isolated copy of the local compiler cache.",
+  "skips": "Private authorised delivery or AI evaluation fixtures absent.",
+  "scope": "No testnet transactions, live trades or model API experiments were run. GitHub Actions was updated but not executed remotely."
+}

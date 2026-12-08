@@ -1,0 +1,38 @@
+# Current pipeline: identical checkout bytes on Windows, macOS and Linux.
+/final_project/** text=auto eol=lf
+/scripts/** text=auto eol=lf
+/docs/** text=auto eol=lf
+/README.md text eol=lf
+/audit/** text=auto eol=lf
+# Historical v1 manifest hashes the CRLF representation. Keep that convention.
+/audit/audit_package.json text eol=crlf
+*.parquet binary
+
+/contracts/** text=auto eol=lf
+/test/** text=auto eol=lf
+/ignition/modules/** text=auto eol=lf
+/hardhat.config.ts text eol=lf
+/package.json text eol=lf
+/bun.lock text eol=lf
+/tsconfig.json text eol=lf
+/.gitignore text eol=lf
+/vendor/argo-fixes/** text=auto eol=lf
+/vendor/argo-fixes/*.zip binary
+/config/** text=auto eol=lf
+/proofs/** text=auto eol=lf
+/requirements*.txt text eol=lf
+/.github/** text=auto eol=lf
+/competitors/** text=auto eol=lf
+# Keep native CLI table padding in captured evidence.
+/competitors/*/evidence/*.log whitespace=-blank-at-eol
+
+# Match the existing strict Windows source baseline; do not relax SHA-256 checks.
+/final_project/review_workflow.py text eol=crlf
+/requirements-demo.txt text eol=crlf
+/scripts/audit-tools.ts text eol=crlf
+/scripts/delivery-tools.ts text eol=crlf
+/scripts/verify-delivery.ts text eol=crlf
+
+# Report sources use consistent bytes across local and online TeX editors.
+/reports/** text=auto eol=lf
+/output/pdf/*.pdf binary

@@ -1,0 +1,413 @@
+{
+  "method": {
+    "type": "Per-asset time-series signal IC, not cross-sectional IC",
+    "score": {
+      "ma60": "close / MA60 - 1",
+      "ema20": "close / current-Argo-EMA20 - 1",
+      "williams14": "-WilliamsR14 / 100"
+    },
+    "target": "open[t+1+h] / open[t+1] - 1; t-close signal, next-open entry, h-day hold",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "common_warmup": 60,
+    "common_dates": "All cases and horizons per asset",
+    "bootstrap": {
+      "method": "paired moving blocks, rerank each replicate, percentile 95% interval",
+      "lengths": [
+        30,
+        60
+      ],
+      "repetitions": 500,
+      "seed": 20261208
+    },
+    "interpretation": "Exploratory seen-sample gross-price signal diagnostic; 18 related comparisons, no multiplicity-adjusted discovery; overlaps and serial dependence remain; bootstrap intervals descriptive under block/stationarity assumptions; not a portfolio simulation"
+  },
+  "sources": {
+    "market_sha256": "cbea5398f8947a3b4718029e44819828c7ac30e5919ae8373ebb2524cee1c610",
+    "reference_sha256": "ab6ca0c324c2abb59645944dc741dec91771a1e2d2e9445becb70aa81ec541c3",
+    "script_sha256": "80f45b922af88c403ed90fce933e3e2c1d54bc931dcc08783628bb7aa66c8408"
+  },
+  "results": [
+    {
+      "case": "ma60",
+      "symbol": "BTCUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.01782739350008834,
+      "rank_ic": 0.013448313720292579,
+      "block_bootstrap_95": {
+        "30": [
+          -0.03226092312419319,
+          0.05569890756159323
+        ],
+        "60": [
+          -0.027936629623219276,
+          0.05019667768716832
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.21333333333333335
+    },
+    {
+      "case": "ma60",
+      "symbol": "BTCUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.042335909083891746,
+      "rank_ic": 0.009461282901130564,
+      "block_bootstrap_95": {
+        "30": [
+          -0.08695973054804239,
+          0.09372370573890258
+        ],
+        "60": [
+          -0.08540877394258345,
+          0.08841293365039084
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.17333333333333334
+    },
+    {
+      "case": "ma60",
+      "symbol": "BTCUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.062413116847124285,
+      "rank_ic": 0.015003645707146912,
+      "block_bootstrap_95": {
+        "30": [
+          -0.1448702522204952,
+          0.1625918509755454
+        ],
+        "60": [
+          -0.17390093821120384,
+          0.1633771321298912
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.17333333333333334
+    },
+    {
+      "case": "ema20",
+      "symbol": "BTCUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.008550240303938559,
+      "rank_ic": -0.011084650362650602,
+      "block_bootstrap_95": {
+        "30": [
+          -0.05885496134704675,
+          0.03657220616713899
+        ],
+        "60": [
+          -0.04833372649564648,
+          0.03293607342531272
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.21333333333333335
+    },
+    {
+      "case": "ema20",
+      "symbol": "BTCUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.03112033302686683,
+      "rank_ic": -0.006492213181399146,
+      "block_bootstrap_95": {
+        "30": [
+          -0.0994659149015606,
+          0.07742991110620515
+        ],
+        "60": [
+          -0.08970497609159099,
+          0.06313820956398455
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.24
+    },
+    {
+      "case": "ema20",
+      "symbol": "BTCUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.04920842702827023,
+      "rank_ic": 0.01679736773648128,
+      "block_bootstrap_95": {
+        "30": [
+          -0.1321710044544645,
+          0.1669985659926716
+        ],
+        "60": [
+          -0.11555585701305494,
+          0.171428447166462
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.29333333333333333
+    },
+    {
+      "case": "williams14",
+      "symbol": "BTCUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.013403868463563154,
+      "rank_ic": 0.020274114937461365,
+      "block_bootstrap_95": {
+        "30": [
+          -0.023591175591513438,
+          0.060040253195851837
+        ],
+        "60": [
+          -0.02065567295633099,
+          0.060471544495341235
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.8
+    },
+    {
+      "case": "williams14",
+      "symbol": "BTCUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.030757547307995844,
+      "rank_ic": -0.0004981308429734272,
+      "block_bootstrap_95": {
+        "30": [
+          -0.08837263815457562,
+          0.08549816023388991
+        ],
+        "60": [
+          -0.08272374547811524,
+          0.07317661729230124
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.6133333333333333
+    },
+    {
+      "case": "williams14",
+      "symbol": "BTCUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.03867630910364183,
+      "rank_ic": -0.015179094658129139,
+      "block_bootstrap_95": {
+        "30": [
+          -0.15426657316438383,
+          0.11311326181244336
+        ],
+        "60": [
+          -0.14796054782460183,
+          0.11297824488106047
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.6666666666666666
+    },
+    {
+      "case": "ma60",
+      "symbol": "ETHUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.014925274146335309,
+      "rank_ic": 0.011435676188564618,
+      "block_bootstrap_95": {
+        "30": [
+          -0.03606384099038114,
+          0.05274451400331184
+        ],
+        "60": [
+          -0.024637279399739084,
+          0.04431839281469234
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.14666666666666667
+    },
+    {
+      "case": "ma60",
+      "symbol": "ETHUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.03540106275172045,
+      "rank_ic": 0.03095359503546717,
+      "block_bootstrap_95": {
+        "30": [
+          -0.06332192905640484,
+          0.12124099957754846
+        ],
+        "60": [
+          -0.06025590475809523,
+          0.11253427070580821
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.25333333333333335
+    },
+    {
+      "case": "ma60",
+      "symbol": "ETHUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.02157181614660203,
+      "rank_ic": 0.03717015969699783,
+      "block_bootstrap_95": {
+        "30": [
+          -0.13136108231952365,
+          0.20937613490170107
+        ],
+        "60": [
+          -0.135416552366673,
+          0.1976588671713224
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.24
+    },
+    {
+      "case": "ema20",
+      "symbol": "ETHUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.009705055418124144,
+      "rank_ic": -0.009201278727799835,
+      "block_bootstrap_95": {
+        "30": [
+          -0.05734452344884757,
+          0.031059955929275178
+        ],
+        "60": [
+          -0.05072702704082995,
+          0.028445659385498884
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.2
+    },
+    {
+      "case": "ema20",
+      "symbol": "ETHUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.03819185718346364,
+      "rank_ic": 0.014274155622293954,
+      "block_bootstrap_95": {
+        "30": [
+          -0.08200856587580015,
+          0.10193032001337334
+        ],
+        "60": [
+          -0.07968919169315888,
+          0.08765939677850908
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.32
+    },
+    {
+      "case": "ema20",
+      "symbol": "ETHUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": 0.07493376161184304,
+      "rank_ic": 0.07429603764094492,
+      "block_bootstrap_95": {
+        "30": [
+          -0.07147640616889478,
+          0.21484806823987054
+        ],
+        "60": [
+          -0.0613147266358033,
+          0.22016226221574714
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.3333333333333333
+    },
+    {
+      "case": "williams14",
+      "symbol": "ETHUSDT",
+      "horizon_days": 1,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.0070217902560460645,
+      "rank_ic": 0.03148514914565489,
+      "block_bootstrap_95": {
+        "30": [
+          -0.013367933768680593,
+          0.07564395365933661
+        ],
+        "60": [
+          -0.010258592975134406,
+          0.07101238917454726
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.88
+    },
+    {
+      "case": "williams14",
+      "symbol": "ETHUSDT",
+      "horizon_days": 5,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.032348827839830625,
+      "rank_ic": 0.0003884222605029764,
+      "block_bootstrap_95": {
+        "30": [
+          -0.09209153936508067,
+          0.10040131167852526
+        ],
+        "60": [
+          -0.07996659670206292,
+          0.09654681844541646
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.6133333333333333
+    },
+    {
+      "case": "williams14",
+      "symbol": "ETHUSDT",
+      "horizon_days": 20,
+      "n": 1685,
+      "start": "2022-03-01",
+      "end": "2026-10-10",
+      "pearson_ic": -0.07022062601723053,
+      "rank_ic": -0.04059213287275026,
+      "block_bootstrap_95": {
+        "30": [
+          -0.17777506215240743,
+          0.10263576181560924
+        ],
+        "60": [
+          -0.1888484631739452,
+          0.09264908799856388
+        ]
+      },
+      "rolling_126_every_21_positive_fraction": 0.6666666666666666
+    }
+  ]
+}

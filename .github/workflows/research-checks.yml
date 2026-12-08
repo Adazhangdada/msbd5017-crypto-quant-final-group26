@@ -1,0 +1,27 @@
+name: Research preparation checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed-cases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements-research.txt
+      - run: python -m unittest discover -s final_project -p test_review_workflow.py -v
+      - run: python final_project/review_workflow.py prepare
+      - run: python final_project/parameter_sensitivity.py
+      - run: python final_project/report_extended_cases.py --runs final_project/input/saved_runs --prices final_project/input/btc_eth_daily.parquet --output build/review/extended-cases.json
+      - run: python final_project/qiyuan_signal_ic.py --output build/review/signal-ic --bootstrap 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-review-reports
+          path: build/review/

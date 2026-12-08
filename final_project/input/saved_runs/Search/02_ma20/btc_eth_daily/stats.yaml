@@ -1,0 +1,1754 @@
+- id: f7ac5be3-b35b-4547-bf31-b0456f82f4d3
+  timestamp: 2026-11-18T23:50:18.965728065+08:00
+  symbol: BTCUSDT
+  trade_result:
+    number_of_trades: 200
+    number_of_trading_pairs: 100
+    number_of_winning_trades: 25
+    number_of_losing_trades: 75
+    win_rate: 0.25
+    max_drawdown: 411.4660575
+    sharpe_ratio: 1.1053157273077792
+  total_fees: 725.3308951999995
+  trade_holding_time:
+    min: 86400
+    max: 4147200
+    avg: 762912
+    median: 345600
+    percentiles:
+        p25: 86400
+        p50: 345600
+        p75: 1.0584e+06
+        p90: 2.0044800000000014e+06
+        p95: 3.0283199999999995e+06
+        p99: 4.0616640000000005e+06
+  trade_pnl:
+    realized_pnl: 2639.214904800074
+    unrealized_pnl: 0
+    total_pnl: 2639.214904800074
+    maximum_loss: -411.4660575
+    maximum_profit: 1970.0393985
+    median_pnl: -58.75101775
+    percentiles:
+        p25: -124.79316102499999
+        p50: -58.75101775
+        p75: 2.04726055
+        p90: 326.6732111000009
+        p95: 609.1195648199993
+        p99: 1626.7688783910019
+    total_investment: 360983.1747000001
+    pnl_percentage: 0.0073111853675546755
+  buy_and_hold_pnl: 3601.032000000001
+  trades_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/state.db/trades.parquet
+  orders_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/state.db/orders.parquet
+  marks_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/marks.parquet
+  logs_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/logs.parquet
+  strategy:
+    id: com.argo-trading.examples.search
+    version: v1.24.0
+    name: Search
+  strategy_path: ""
+  data_path: /mnt/d/argo_work/btc/data/btc_eth_daily.parquet
+  initial_balance: 10000
+  final_balance: 12639.214904800074
+  portfolio_calculation: average_cost
+  monthly_trades:
+    - month: 2022-02
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-03
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2022-04
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2022-05
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-06
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2022-07
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2022-08
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2022-09
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-10
+      number_of_trades: 7
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2022-11
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-12
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2023-01
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-02
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2023-03
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-04
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 2
+      number_of_losing_trades: 0
+    - month: 2023-05
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-06
+      number_of_trades: 8
+      number_of_trading_pairs: 4
+      number_of_winning_trades: 0
+      number_of_losing_trades: 4
+    - month: 2023-07
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2023-08
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-09
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2023-10
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2023-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2023-12
+      number_of_trades: 7
+      number_of_trading_pairs: 4
+      number_of_winning_trades: 2
+      number_of_losing_trades: 2
+    - month: 2024-01
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2024-03
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2024-04
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2024-05
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2024-06
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2024-07
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2024-08
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2024-09
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2024-10
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2024-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2024-12
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2025-01
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2025-02
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2025-03
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2025-04
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2025-05
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-06
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2025-07
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-08
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2025-09
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-10
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2025-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2025-12
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2026-01
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2026-03
+      number_of_trades: 8
+      number_of_trading_pairs: 4
+      number_of_winning_trades: 1
+      number_of_losing_trades: 3
+    - month: 2026-04
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2026-05
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2026-06
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2026-07
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2026-08
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2026-09
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2026-10
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+  monthly_balance:
+    - month: 2022-02
+      starting_balance: 10000
+      ending_balance: 9886.192259
+      change: -113.80774100000053
+      realized_pnl: -113.807741
+    - month: 2022-03
+      starting_balance: 9886.192259
+      ending_balance: 9242.731560100001
+      change: -643.4606988999985
+      realized_pnl: -643.4606989
+    - month: 2022-04
+      starting_balance: 9242.731560100001
+      ending_balance: 9420.2273569
+      change: 177.49579679999988
+      realized_pnl: 177.4957968
+    - month: 2022-05
+      starting_balance: 9420.2273569
+      ending_balance: 9098.9000599
+      change: -321.32729700000164
+      realized_pnl: -321.327297
+    - month: 2022-06
+      starting_balance: 9098.9000599
+      ending_balance: 8690.8908318
+      change: -408.00922809999975
+      realized_pnl: -408.0092281
+    - month: 2022-07
+      starting_balance: 8690.8908318
+      ending_balance: 8741.9879426
+      change: 51.097110800001246
+      realized_pnl: 51.097110799999996
+    - month: 2022-08
+      starting_balance: 8741.9879426
+      ending_balance: 8710.3853074
+      change: -31.602635200000805
+      realized_pnl: -31.602635199999998
+    - month: 2022-09
+      starting_balance: 8710.3853074
+      ending_balance: 8587.4317834
+      change: -122.95352400000047
+      realized_pnl: -122.953524
+    - month: 2022-10
+      starting_balance: 8587.4317834
+      ending_balance: 8396.7929768
+      change: -190.63880659999995
+      realized_pnl: -190.6388066
+    - month: 2022-11
+      starting_balance: 8396.7929768
+      ending_balance: 8255.2891808
+      change: -141.50379599999906
+      realized_pnl: -141.503796
+    - month: 2022-12
+      starting_balance: 8255.2891808
+      ending_balance: 8141.7237748
+      change: -113.56540600000062
+      realized_pnl: -113.565406
+    - month: 2023-01
+      starting_balance: 8141.7237748
+      ending_balance: 8141.7237748
+      change: 0
+      realized_pnl: 0
+    - month: 2023-02
+      starting_balance: 8141.7237748
+      ending_balance: 8509.7548969
+      change: 368.0311221000002
+      realized_pnl: 368.03112210000006
+    - month: 2023-03
+      starting_balance: 8509.7548969
+      ending_balance: 8419.2358633
+      change: -90.5190335999996
+      realized_pnl: -90.5190336
+    - month: 2023-04
+      starting_balance: 8419.2358633
+      ending_balance: 9044.7023334
+      change: 625.4664701000002
+      realized_pnl: 625.4664701
+    - month: 2023-05
+      starting_balance: 9044.7023334
+      ending_balance: 8769.677287
+      change: -275.02504640000006
+      realized_pnl: -275.0250464
+    - month: 2023-06
+      starting_balance: 8769.677287
+      ending_balance: 8495.7121578
+      change: -273.96512919999986
+      realized_pnl: -273.9651292
+    - month: 2023-07
+      starting_balance: 8495.7121578
+      ending_balance: 8738.5765004
+      change: 242.86434259999987
+      realized_pnl: 242.8643426
+    - month: 2023-08
+      starting_balance: 8738.5765004
+      ending_balance: 8640.7554776
+      change: -97.82102280000072
+      realized_pnl: -97.82102280000001
+    - month: 2023-09
+      starting_balance: 8640.7554776
+      ending_balance: 8347.9989876
+      change: -292.75648999999976
+      realized_pnl: -292.75649
+    - month: 2023-10
+      starting_balance: 8347.9989876
+      ending_balance: 8406.40428
+      change: 58.40529240000069
+      realized_pnl: 58.4052924
+    - month: 2023-11
+      starting_balance: 8406.40428
+      ending_balance: 9267.600789600001
+      change: 861.1965096000004
+      realized_pnl: 861.1965096
+    - month: 2023-12
+      starting_balance: 9267.600789600001
+      ending_balance: 9435.3776813
+      change: 167.7768916999994
+      realized_pnl: 167.7768917
+    - month: 2024-01
+      starting_balance: 9435.3776813
+      ending_balance: 9291.5457503
+      change: -143.83193100000062
+      realized_pnl: -143.831931
+    - month: 2024-03
+      starting_balance: 9291.5457503
+      ending_balance: 10759.185579500001
+      change: 1467.6398292000013
+      realized_pnl: 1467.6398292000001
+    - month: 2024-04
+      starting_balance: 10759.185579500001
+      ending_balance: 10297.4101654
+      change: -461.7754141000005
+      realized_pnl: -461.7754141
+    - month: 2024-05
+      starting_balance: 10297.4101654
+      ending_balance: 10133.538430100001
+      change: -163.87173529999927
+      realized_pnl: -163.8717353
+    - month: 2024-06
+      starting_balance: 10133.538430100001
+      ending_balance: 10191.9903857
+      change: 58.451955599999565
+      realized_pnl: 58.4519556
+    - month: 2024-07
+      starting_balance: 10191.9903857
+      ending_balance: 10191.9903857
+      change: 0
+      realized_pnl: 0
+    - month: 2024-08
+      starting_balance: 10191.9903857
+      ending_balance: 10321.0054992
+      change: 129.01511349999964
+      realized_pnl: 129.0151135
+    - month: 2024-09
+      starting_balance: 10321.0054992
+      ending_balance: 10321.0054992
+      change: 0
+      realized_pnl: 0
+    - month: 2024-10
+      starting_balance: 10321.0054992
+      ending_balance: 10333.9993955
+      change: 12.993896300000415
+      realized_pnl: 12.9938963
+    - month: 2024-11
+      starting_balance: 10333.9993955
+      ending_balance: 10649.8900587
+      change: 315.89066319999984
+      realized_pnl: 315.8906632
+    - month: 2024-12
+      starting_balance: 10649.8900587
+      ending_balance: 12118.722483700001
+      change: 1468.8324250000005
+      realized_pnl: 1468.832425
+    - month: 2025-01
+      starting_balance: 12118.722483700001
+      ending_balance: 11953.3827447
+      change: -165.33973900000092
+      realized_pnl: -165.339739
+    - month: 2025-02
+      starting_balance: 11953.3827447
+      ending_balance: 12031.3880692
+      change: 78.00532449999992
+      realized_pnl: 78.0053245
+    - month: 2025-03
+      starting_balance: 12031.3880692
+      ending_balance: 11300.105994700001
+      change: -731.282074499999
+      realized_pnl: -731.2820745
+    - month: 2025-04
+      starting_balance: 11300.105994700001
+      ending_balance: 11159.6187632
+      change: -140.48723150000114
+      realized_pnl: -140.4872315
+    - month: 2025-05
+      starting_balance: 11159.6187632
+      ending_balance: 12258.4640842
+      change: 1098.8453210000007
+      realized_pnl: 1098.845321
+    - month: 2025-06
+      starting_balance: 12258.4640842
+      ending_balance: 11967.9872658
+      change: -290.4768184000004
+      realized_pnl: -290.4768184
+    - month: 2025-07
+      starting_balance: 11967.9872658
+      ending_balance: 12463.7282782
+      change: 495.7410123999998
+      realized_pnl: 495.7410124
+    - month: 2025-08
+      starting_balance: 12463.7282782
+      ending_balance: 12321.8101002
+      change: -141.9181779999999
+      realized_pnl: -141.918178
+    - month: 2025-09
+      starting_balance: 12321.8101002
+      ending_balance: 12339.8622892
+      change: 18.052189
+      realized_pnl: 18.052189
+    - month: 2025-10
+      starting_balance: 12339.8622892
+      ending_balance: 11887.6242452
+      change: -452.2380439999997
+      realized_pnl: -452.238044
+    - month: 2025-11
+      starting_balance: 11887.6242452
+      ending_balance: 11720.633695600001
+      change: -166.9905495999992
+      realized_pnl: -166.9905496
+    - month: 2025-12
+      starting_balance: 11720.633695600001
+      ending_balance: 11608.060224600002
+      change: -112.5734709999997
+      realized_pnl: -112.573471
+    - month: 2026-01
+      starting_balance: 11608.060224600002
+      ending_balance: 11527.9562036
+      change: -80.10402100000101
+      realized_pnl: -80.104021
+    - month: 2026-03
+      starting_balance: 11527.9562036
+      ending_balance: 11321.817724100001
+      change: -206.13847949999945
+      realized_pnl: -206.1384795
+    - month: 2026-04
+      starting_balance: 11321.817724100001
+      ending_balance: 11321.817724100001
+      change: 0
+      realized_pnl: 0
+    - month: 2026-05
+      starting_balance: 11321.817724100001
+      ending_balance: 11917.6700813
+      change: 595.8523571999995
+      realized_pnl: 595.8523572
+    - month: 2026-06
+      starting_balance: 11917.6700813
+      ending_balance: 11783.2288974
+      change: -134.4411839000004
+      realized_pnl: -134.4411839
+    - month: 2026-07
+      starting_balance: 11783.2288974
+      ending_balance: 11853.4388344
+      change: 70.20993699999963
+      realized_pnl: 70.209937
+    - month: 2026-08
+      starting_balance: 11853.4388344
+      ending_balance: 11696.419470100001
+      change: -157.01936429999841
+      realized_pnl: -157.0193643
+    - month: 2026-09
+      starting_balance: 11696.419470100001
+      ending_balance: 12650.623172300002
+      change: 954.2037022000004
+      realized_pnl: 954.2037022
+    - month: 2026-10
+      starting_balance: 12650.623172300002
+      ending_balance: 12639.214904800001
+      change: -11.408267500000875
+      realized_pnl: -11.408267499999994
+  monthly_holding_time:
+    - month: 2022-02
+      min: 1123200
+      max: 1123200
+      avg: 1123200
+      median: 1123200
+    - month: 2022-03
+      min: 86400
+      max: 345600
+      avg: 216000
+      median: 216000
+    - month: 2022-04
+      min: 1814400
+      max: 1814400
+      avg: 1814400
+      median: 1814400
+    - month: 2022-05
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2022-06
+      min: 86400
+      max: 518400
+      avg: 259200
+      median: 172800
+    - month: 2022-07
+      min: 432000
+      max: 950400
+      avg: 691200
+      median: 691200
+    - month: 2022-08
+      min: 691200
+      max: 1036800
+      avg: 864000
+      median: 864000
+    - month: 2022-09
+      min: 345600
+      max: 345600
+      avg: 345600
+      median: 345600
+    - month: 2022-10
+      min: 86400
+      max: 604800
+      avg: 259200
+      median: 86400
+    - month: 2022-11
+      min: 1209600
+      max: 1209600
+      avg: 1209600
+      median: 1209600
+    - month: 2022-12
+      min: 1382400
+      max: 1382400
+      avg: 1382400
+      median: 1382400
+    - month: 2023-02
+      min: 86400
+      max: 2851200
+      avg: 1238400
+      median: 777600
+    - month: 2023-03
+      min: 86400
+      max: 172800
+      avg: 129600
+      median: 129600
+    - month: 2023-04
+      min: 950400
+      max: 2160000
+      avg: 1555200
+      median: 1555200
+    - month: 2023-05
+      min: 345600
+      max: 345600
+      avg: 345600
+      median: 345600
+    - month: 2023-06
+      min: 86400
+      max: 345600
+      avg: 151200
+      median: 86400
+    - month: 2023-07
+      min: 86400
+      max: 1728000
+      avg: 633600
+      median: 86400
+    - month: 2023-08
+      min: 86400
+      max: 432000
+      avg: 259200
+      median: 259200
+    - month: 2023-09
+      min: 86400
+      max: 950400
+      avg: 403200
+      median: 172800
+    - month: 2023-10
+      min: 1209600
+      max: 1209600
+      avg: 1209600
+      median: 1209600
+    - month: 2023-11
+      min: 3110400
+      max: 3110400
+      avg: 3110400
+      median: 3110400
+    - month: 2023-12
+      min: 86400
+      max: 2160000
+      avg: 712800
+      median: 302400
+    - month: 2024-01
+      min: 172800
+      max: 691200
+      avg: 432000
+      median: 432000
+    - month: 2024-03
+      min: 86400
+      max: 4060800
+      avg: 1440000
+      median: 172800
+    - month: 2024-04
+      min: 86400
+      max: 691200
+      avg: 489600
+      median: 691200
+    - month: 2024-05
+      min: 86400
+      max: 172800
+      avg: 129600
+      median: 129600
+    - month: 2024-06
+      min: 2332800
+      max: 2332800
+      avg: 2332800
+      median: 2332800
+    - month: 2024-08
+      min: 518400
+      max: 1468800
+      avg: 993600
+      median: 993600
+    - month: 2024-10
+      min: 1555200
+      max: 1555200
+      avg: 1555200
+      median: 1555200
+    - month: 2024-11
+      min: 1987200
+      max: 1987200
+      avg: 1987200
+      median: 1987200
+    - month: 2024-12
+      min: 691200
+      max: 3024000
+      avg: 1857600
+      median: 1857600
+    - month: 2025-01
+      min: 432000
+      max: 432000
+      avg: 432000
+      median: 432000
+    - month: 2025-02
+      min: 86400
+      max: 1555200
+      avg: 820800
+      median: 820800
+    - month: 2025-03
+      min: 86400
+      max: 518400
+      avg: 230400
+      median: 86400
+    - month: 2025-04
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2025-05
+      min: 4147200
+      max: 4147200
+      avg: 4147200
+      median: 4147200
+    - month: 2025-06
+      min: 86400
+      max: 259200
+      avg: 172800
+      median: 172800
+    - month: 2025-07
+      min: 3110400
+      max: 3110400
+      avg: 3110400
+      median: 3110400
+    - month: 2025-08
+      min: 86400
+      max: 691200
+      avg: 288000
+      median: 86400
+    - month: 2025-09
+      min: 1209600
+      max: 1209600
+      avg: 1209600
+      median: 1209600
+    - month: 2025-10
+      min: 86400
+      max: 777600
+      avg: 374400
+      median: 259200
+    - month: 2025-11
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2025-12
+      min: 259200
+      max: 432000
+      avg: 345600
+      median: 345600
+    - month: 2026-01
+      min: 86400
+      max: 1641600
+      avg: 864000
+      median: 864000
+    - month: 2026-03
+      min: 86400
+      max: 864000
+      avg: 410400
+      median: 345600
+    - month: 2026-05
+      min: 3456000
+      max: 3456000
+      avg: 3456000
+      median: 3456000
+    - month: 2026-06
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2026-07
+      min: 172800
+      max: 1814400
+      avg: 993600
+      median: 993600
+    - month: 2026-08
+      min: 86400
+      max: 259200
+      avg: 144000
+      median: 86400
+    - month: 2026-09
+      min: 1987200
+      max: 1987200
+      avg: 1987200
+      median: 1987200
+    - month: 2026-10
+      min: 86400
+      max: 1641600
+      avg: 864000
+      median: 864000
+  backtest_config:
+    initial_capital: 10000
+    broker: binance
+    decimal_precision: 2
+    market_data_cache_size: 1000
+    portfolio_calculation: average_cost
+    risk_free_rate: 0
+    sharpe_annualization_factor: 365
+    next_bar_execution: true
+  strategy_config: {"kind": "ma", "period": 20}
+- id: f7ac5be3-b35b-4547-bf31-b0456f82f4d3
+  timestamp: 2026-11-18T23:50:18.977725321+08:00
+  symbol: ETHUSDT
+  trade_result:
+    number_of_trades: 182
+    number_of_trading_pairs: 91
+    number_of_winning_trades: 19
+    number_of_losing_trades: 72
+    win_rate: 0.2087912087912088
+    max_drawdown: 684.434075
+    sharpe_ratio: 0.24200984117296886
+  total_fees: 686.5339030000002
+  trade_holding_time:
+    min: 86400
+    max: 3369600
+    avg: 770954
+    median: 345600
+    percentiles:
+        p25: 86400
+        p50: 345600
+        p75: 1.0368e+06
+        p90: 2.16e+06
+        p95: 3.024e+06
+        p99: 3.3696e+06
+  trade_pnl:
+    realized_pnl: -64.86610300010557
+    unrealized_pnl: 0
+    total_pnl: -64.86610300010557
+    maximum_loss: -684.434075
+    maximum_profit: 1306.0236314
+    median_pnl: -105.6223362
+    percentiles:
+        p25: -177.19946
+        p50: -105.6223362
+        p75: -25.215233350000002
+        p90: 492.6087365
+        p95: 998.8185251
+        p99: 1204.2368487199994
+    total_investment: 342956.1176000002
+    pnl_percentage: -0.00018913820069470466
+  buy_and_hold_pnl: -1108.995
+  trades_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/state.db/trades.parquet
+  orders_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/state.db/orders.parquet
+  marks_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/marks.parquet
+  logs_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/02_ma20/btc_eth_daily/logs.parquet
+  strategy:
+    id: com.argo-trading.examples.search
+    version: v1.24.0
+    name: Search
+  strategy_path: ""
+  data_path: /mnt/d/argo_work/btc/data/btc_eth_daily.parquet
+  initial_balance: 10000
+  final_balance: 9935.133896999894
+  portfolio_calculation: average_cost
+  monthly_trades:
+    - month: 2022-02
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-03
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2022-04
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2022-05
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-06
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-07
+      number_of_trades: 3
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2022-08
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2022-09
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2022-10
+      number_of_trades: 7
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2022-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2022-12
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2023-01
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-02
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2023-03
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-04
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2023-05
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-06
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-07
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2023-08
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2023-09
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-10
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2023-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2023-12
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2024-01
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2024-02
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2024-03
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2024-04
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2024-05
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2024-06
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2024-07
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2024-08
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2024-09
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2024-10
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2024-11
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2024-12
+      number_of_trades: 3
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2025-01
+      number_of_trades: 8
+      number_of_trading_pairs: 4
+      number_of_winning_trades: 0
+      number_of_losing_trades: 4
+    - month: 2025-02
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2025-03
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2025-04
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2025-05
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-06
+      number_of_trades: 5
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2025-07
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2025-08
+      number_of_trades: 5
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 2
+      number_of_losing_trades: 1
+    - month: 2025-09
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2025-10
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2025-12
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2026-01
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2026-02
+      number_of_trades: 2
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2026-03
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 1
+      number_of_losing_trades: 2
+    - month: 2026-04
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2026-05
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 0
+      number_of_losing_trades: 2
+    - month: 2026-06
+      number_of_trades: 6
+      number_of_trading_pairs: 3
+      number_of_winning_trades: 0
+      number_of_losing_trades: 3
+    - month: 2026-07
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2026-08
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2026-09
+      number_of_trades: 4
+      number_of_trading_pairs: 2
+      number_of_winning_trades: 1
+      number_of_losing_trades: 1
+    - month: 2026-10
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+  monthly_balance:
+    - month: 2022-02
+      starting_balance: 10000
+      ending_balance: 9836.504695
+      change: -163.49530500000037
+      realized_pnl: -163.495305
+    - month: 2022-03
+      starting_balance: 9836.504695
+      ending_balance: 9199.7423562
+      change: -636.7623387999993
+      realized_pnl: -636.7623388
+    - month: 2022-04
+      starting_balance: 9199.7423562
+      ending_balance: 9598.6289092
+      change: 398.8865530000003
+      realized_pnl: 398.886553
+    - month: 2022-05
+      starting_balance: 9598.6289092
+      ending_balance: 9324.8664274
+      change: -273.7624818000004
+      realized_pnl: -273.7624818
+    - month: 2022-06
+      starting_balance: 9324.8664274
+      ending_balance: 9209.9153422
+      change: -114.9510852000003
+      realized_pnl: -114.9510852
+    - month: 2022-07
+      starting_balance: 9209.9153422
+      ending_balance: 9034.7022118
+      change: -175.2131303999995
+      realized_pnl: -175.2131304
+    - month: 2022-08
+      starting_balance: 9034.7022118
+      ending_balance: 10227.629418
+      change: 1192.9272062
+      realized_pnl: 1192.9272062
+    - month: 2022-09
+      starting_balance: 10227.629418
+      ending_balance: 9538.4548784
+      change: -689.1745396000006
+      realized_pnl: -689.1745396
+    - month: 2022-10
+      starting_balance: 9538.4548784
+      ending_balance: 9348.0112968
+      change: -190.44358160000047
+      realized_pnl: -190.4435816
+    - month: 2022-11
+      starting_balance: 9348.0112968
+      ending_balance: 9397.2521528
+      change: 49.24085600000035
+      realized_pnl: 49.240856
+    - month: 2022-12
+      starting_balance: 9397.2521528
+      ending_balance: 9249.9412855
+      change: -147.3108673000006
+      realized_pnl: -147.3108673
+    - month: 2023-01
+      starting_balance: 9249.9412855
+      ending_balance: 9249.9412855
+      change: 0
+      realized_pnl: 0
+    - month: 2023-02
+      starting_balance: 9249.9412855
+      ending_balance: 9980.1666409
+      change: 730.2253554000017
+      realized_pnl: 730.2253554
+    - month: 2023-03
+      starting_balance: 9980.1666409
+      ending_balance: 9667.0200225
+      change: -313.1466184000001
+      realized_pnl: -313.1466184
+    - month: 2023-04
+      starting_balance: 9667.0200225
+      ending_balance: 10039.8429268
+      change: 372.8229042999992
+      realized_pnl: 372.8229043
+    - month: 2023-05
+      starting_balance: 10039.8429268
+      ending_balance: 9801.8458178
+      change: -237.9971089999999
+      realized_pnl: -237.997109
+    - month: 2023-06
+      starting_balance: 9801.8458178
+      ending_balance: 9646.2763213
+      change: -155.56949650000024
+      realized_pnl: -155.5694965
+    - month: 2023-07
+      starting_balance: 9646.2763213
+      ending_balance: 9491.4359917
+      change: -154.84032959999968
+      realized_pnl: -154.8403296
+    - month: 2023-08
+      starting_balance: 9491.4359917
+      ending_balance: 9433.1691013
+      change: -58.26689040000019
+      realized_pnl: -58.2668904
+    - month: 2023-09
+      starting_balance: 9433.1691013
+      ending_balance: 9400.0577916
+      change: -33.111309699999765
+      realized_pnl: -33.1113097
+    - month: 2023-10
+      starting_balance: 9400.0577916
+      ending_balance: 9268.9971017
+      change: -131.0606898999995
+      realized_pnl: -131.0606899
+    - month: 2023-11
+      starting_balance: 9268.9971017
+      ending_balance: 9656.4529026
+      change: 387.4558008999993
+      realized_pnl: 387.4558009
+    - month: 2023-12
+      starting_balance: 9656.4529026
+      ending_balance: 9731.8183458
+      change: 75.3654432000003
+      realized_pnl: 75.36544319999997
+    - month: 2024-01
+      starting_balance: 9731.8183458
+      ending_balance: 9403.8954366
+      change: -327.9229092000005
+      realized_pnl: -327.9229092
+    - month: 2024-02
+      starting_balance: 9403.8954366
+      ending_balance: 9403.8954366
+      change: 0
+      realized_pnl: 0
+    - month: 2024-03
+      starting_balance: 9403.8954366
+      ending_balance: 10434.0032886
+      change: 1030.107852000001
+      realized_pnl: 1030.107852
+    - month: 2024-04
+      starting_balance: 10434.0032886
+      ending_balance: 10147.4780419
+      change: -286.52524670000093
+      realized_pnl: -286.5252467
+    - month: 2024-05
+      starting_balance: 10147.4780419
+      ending_balance: 9726.6682403
+      change: -420.80980160000036
+      realized_pnl: -420.8098016
+    - month: 2024-06
+      starting_balance: 9726.6682403
+      ending_balance: 10219.2769768
+      change: 492.6087365000003
+      realized_pnl: 492.6087365
+    - month: 2024-07
+      starting_balance: 10219.2769768
+      ending_balance: 10109.620012
+      change: -109.65696480000042
+      realized_pnl: -109.6569648
+    - month: 2024-08
+      starting_balance: 10109.620012
+      ending_balance: 9788.37754
+      change: -321.2424719999999
+      realized_pnl: -321.242472
+    - month: 2024-09
+      starting_balance: 9788.37754
+      ending_balance: 9788.37754
+      change: 0
+      realized_pnl: 0
+    - month: 2024-10
+      starting_balance: 9788.37754
+      ending_balance: 9559.2733614
+      change: -229.1041785999987
+      realized_pnl: -229.1041786
+    - month: 2024-11
+      starting_balance: 9559.2733614
+      ending_balance: 9508.0055664
+      change: -51.26779500000157
+      realized_pnl: -51.267795
+    - month: 2024-12
+      starting_balance: 9508.0055664
+      ending_balance: 10084.54699
+      change: 576.5414236000015
+      realized_pnl: 576.5414236
+    - month: 2025-01
+      starting_balance: 10084.54699
+      ending_balance: 9363.092639
+      change: -721.4543510000003
+      realized_pnl: -721.454351
+    - month: 2025-02
+      starting_balance: 9363.092639
+      ending_balance: 8587.4118482
+      change: -775.680790800001
+      realized_pnl: -775.6807908000001
+    - month: 2025-03
+      starting_balance: 8587.4118482
+      ending_balance: 8353.9470042
+      change: -233.46484400000008
+      realized_pnl: -233.464844
+    - month: 2025-04
+      starting_balance: 8353.9470042
+      ending_balance: 8353.9470042
+      change: 0
+      realized_pnl: 0
+    - month: 2025-05
+      starting_balance: 8353.9470042
+      ending_balance: 9402.2518682
+      change: 1048.3048640000015
+      realized_pnl: 1048.304864
+    - month: 2025-06
+      starting_balance: 9402.2518682
+      ending_balance: 8802.708059
+      change: -599.5438092000004
+      realized_pnl: -599.5438092
+    - month: 2025-07
+      starting_balance: 8802.708059
+      ending_balance: 8685.725492
+      change: -116.98256700000093
+      realized_pnl: -116.982567
+    - month: 2025-08
+      starting_balance: 8685.725492
+      ending_balance: 10512.3824322
+      change: 1826.6569402000005
+      realized_pnl: 1826.6569402
+    - month: 2025-09
+      starting_balance: 10512.3824322
+      ending_balance: 10287.9288194
+      change: -224.45361279999997
+      realized_pnl: -224.45361279999997
+    - month: 2025-10
+      starting_balance: 10287.9288194
+      ending_balance: 9367.3611054
+      change: -920.5677140000007
+      realized_pnl: -920.567714
+    - month: 2025-12
+      starting_balance: 9367.3611054
+      ending_balance: 9469.2194358
+      change: 101.85833040000034
+      realized_pnl: 101.8583304
+    - month: 2026-01
+      starting_balance: 9469.2194358
+      ending_balance: 9431.5379058
+      change: -37.68152999999984
+      realized_pnl: -37.68153
+    - month: 2026-02
+      starting_balance: 9431.5379058
+      ending_balance: 9116.948611
+      change: -314.58929480000006
+      realized_pnl: -314.5892948
+    - month: 2026-03
+      starting_balance: 9116.948611
+      ending_balance: 8986.3117421
+      change: -130.63686889999917
+      realized_pnl: -130.6368689
+    - month: 2026-04
+      starting_balance: 8986.3117421
+      ending_balance: 9204.1116428
+      change: 217.79990069999985
+      realized_pnl: 217.79990069999997
+    - month: 2026-05
+      starting_balance: 9204.1116428
+      ending_balance: 9091.1861715
+      change: -112.92547130000094
+      realized_pnl: -112.9254713
+    - month: 2026-06
+      starting_balance: 9091.1861715
+      ending_balance: 8671.4169832
+      change: -419.76918829999886
+      realized_pnl: -419.7691883
+    - month: 2026-07
+      starting_balance: 8671.4169832
+      ending_balance: 8671.4169832
+      change: 0
+      realized_pnl: 0
+    - month: 2026-08
+      starting_balance: 8671.4169832
+      ending_balance: 9007.5833348
+      change: 336.16635159999896
+      realized_pnl: 336.1663516
+    - month: 2026-09
+      starting_balance: 9007.5833348
+      ending_balance: 10029.2582092
+      change: 1021.6748743999997
+      realized_pnl: 1021.6748744000001
+    - month: 2026-10
+      starting_balance: 10029.2582092
+      ending_balance: 9935.133897
+      change: -94.12431219999962
+      realized_pnl: -94.1243122
+  monthly_holding_time:
+    - month: 2022-02
+      min: 1123200
+      max: 1123200
+      avg: 1123200
+      median: 1123200
+    - month: 2022-03
+      min: 86400
+      max: 345600
+      avg: 216000
+      median: 216000
+    - month: 2022-04
+      min: 86400
+      max: 1814400
+      avg: 662400
+      median: 86400
+    - month: 2022-05
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2022-06
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2022-07
+      min: 604800
+      max: 604800
+      avg: 604800
+      median: 604800
+    - month: 2022-08
+      min: 3110400
+      max: 3110400
+      avg: 3110400
+      median: 3110400
+    - month: 2022-09
+      min: 86400
+      max: 518400
+      avg: 230400
+      median: 86400
+    - month: 2022-10
+      min: 86400
+      max: 345600
+      avg: 172800
+      median: 86400
+    - month: 2022-11
+      min: 1468800
+      max: 1468800
+      avg: 1468800
+      median: 1468800
+    - month: 2022-12
+      min: 1468800
+      max: 1468800
+      avg: 1468800
+      median: 1468800
+    - month: 2023-02
+      min: 777600
+      max: 3283200
+      avg: 2030400
+      median: 2030400
+    - month: 2023-03
+      min: 172800
+      max: 172800
+      avg: 172800
+      median: 172800
+    - month: 2023-04
+      min: 3369600
+      max: 3369600
+      avg: 3369600
+      median: 3369600
+    - month: 2023-05
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2023-06
+      min: 86400
+      max: 864000
+      avg: 475200
+      median: 475200
+    - month: 2023-07
+      min: 432000
+      max: 1382400
+      avg: 907200
+      median: 907200
+    - month: 2023-08
+      min: 86400
+      max: 86400
+      avg: 86400
+      median: 86400
+    - month: 2023-09
+      min: 86400
+      max: 172800
+      avg: 129600
+      median: 129600
+    - month: 2023-10
+      min: 259200
+      max: 604800
+      avg: 432000
+      median: 432000
+    - month: 2023-11
+      min: 2764800
+      max: 2764800
+      avg: 2764800
+      median: 2764800
+    - month: 2023-12
+      min: 86400
+      max: 2160000
+      avg: 806400
+      median: 172800
+    - month: 2024-01
+      min: 604800
+      max: 1209600
+      avg: 907200
+      median: 907200
+    - month: 2024-03
+      min: 3369600
+      max: 3369600
+      avg: 3369600
+      median: 3369600
+    - month: 2024-04
+      min: 86400
+      max: 432000
+      avg: 259200
+      median: 259200
+    - month: 2024-05
+      min: 86400
+      max: 259200
+      avg: 172800
+      median: 172800
+    - month: 2024-06
+      min: 1814400
+      max: 1814400
+      avg: 1814400
+      median: 1814400
+    - month: 2024-07
+      min: 950400
+      max: 950400
+      avg: 950400
+      median: 950400
+    - month: 2024-08
+      min: 518400
+      max: 518400
+      avg: 518400
+      median: 518400
+    - month: 2024-10
+      min: 86400
+      max: 1036800
+      avg: 633600
+      median: 777600
+    - month: 2024-11
+      min: 259200
+      max: 259200
+      avg: 259200
+      median: 259200
+    - month: 2024-12
+      min: 604800
+      max: 2937600
+      avg: 1771200
+      median: 1771200
+    - month: 2025-01
+      min: 86400
+      max: 345600
+      avg: 151200
+      median: 86400
+    - month: 2025-02
+      min: 86400
+      max: 172800
+      avg: 115200
+      median: 86400
+    - month: 2025-03
+      min: 345600
+      max: 345600
+      avg: 345600
+      median: 345600
+    - month: 2025-05
+      min: 3283200
+      max: 3283200
+      avg: 3283200
+      median: 3283200
+    - month: 2025-06
+      min: 259200
+      max: 345600
+      avg: 302400
+      median: 302400
+    - month: 2025-07
+      min: 172800
+      max: 172800
+      avg: 172800
+      median: 172800
+    - month: 2025-08
+      min: 86400
+      max: 2592000
+      avg: 1555200
+      median: 1987200
+    - month: 2025-09
+      min: 86400
+      max: 864000
+      avg: 475200
+      median: 475200
+    - month: 2025-10
+      min: 172800
+      max: 777600
+      avg: 475200
+      median: 475200
+    - month: 2025-12
+      min: 1036800
+      max: 1036800
+      avg: 1036800
+      median: 1036800
+    - month: 2026-01
+      min: 1728000
+      max: 1728000
+      avg: 1728000
+      median: 1728000
+    - month: 2026-02
+      min: 172800
+      max: 172800
+      avg: 172800
+      median: 172800
+    - month: 2026-03
+      min: 259200
+      max: 1036800
+      avg: 547200
+      median: 345600
+    - month: 2026-04
+      min: 86400
+      max: 1900800
+      avg: 993600
+      median: 993600
+    - month: 2026-05
+      min: 259200
+      max: 345600
+      avg: 302400
+      median: 302400
+    - month: 2026-06
+      min: 86400
+      max: 172800
+      avg: 115200
+      median: 86400
+    - month: 2026-08
+      min: 432000
+      max: 2505600
+      avg: 1468800
+      median: 1468800
+    - month: 2026-09
+      min: 345600
+      max: 2073600
+      avg: 1209600
+      median: 1209600
+    - month: 2026-10
+      min: 1641600
+      max: 1641600
+      avg: 1641600
+      median: 1641600
+  backtest_config:
+    initial_capital: 10000
+    broker: binance
+    decimal_precision: 2
+    market_data_cache_size: 1000
+    portfolio_calculation: average_cost
+    risk_free_rate: 0
+    sharpe_annualization_factor: 365
+    next_bar_execution: true
+  strategy_config: {"kind": "ma", "period": 20}

@@ -1,0 +1,9 @@
+{
+  "prefix_invariance_18": true,
+  "forward_label_spot_checks_54": true,
+  "correlations_recomputed_18": true,
+  "common_dates_per_asset": 1685,
+  "all_36_bootstrap_intervals_include_zero": true,
+  "original_price_hash_unchanged": true,
+  "script_hash_matches": true
+}

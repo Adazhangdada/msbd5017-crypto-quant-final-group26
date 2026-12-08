@@ -1,0 +1,329 @@
+- id: 3bf00538-0c8a-4dcc-83f2-e801c7757f18
+  timestamp: 2026-11-18T23:50:57.047751676+08:00
+  symbol: BTCUSDT
+  trade_result:
+    number_of_trades: 7
+    number_of_trading_pairs: 3
+    number_of_winning_trades: 1
+    number_of_losing_trades: 2
+    win_rate: 0.3333333333333333
+    max_drawdown: 190.1772089
+    sharpe_ratio: 6.908785050422793
+  total_fees: 41.21010460000001
+  trade_holding_time:
+    min: 6566400
+    max: 22550400
+    avg: 16977600
+    median: 19396800
+    percentiles:
+        p25: 1.50552e+07
+        p50: 1.93968e+07
+        p75: 2.13192e+07
+        p90: 2.205792e+07
+        p95: 2.230416e+07
+        p99: 2.2501152e+07
+  trade_pnl:
+    realized_pnl: 551.0553475868855
+    unrealized_pnl: 2955.728147813117
+    total_pnl: 3506.7834954000027
+    maximum_loss: -190.1772089
+    maximum_profit: 3124.10208
+    median_pnl: -157.4105993
+    percentiles:
+        p25: -173.79390410000002
+        p50: -157.4105993
+        p75: 1483.3457403500001
+        p90: 2467.7995441400003
+        p95: 2795.9508120699998
+        p99: 3058.4718264139997
+    total_investment: 21546.4262
+    pnl_percentage: 0.16275476326556662
+  buy_and_hold_pnl: 13111.867600000001
+  trades_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/state.db/trades.parquet
+  orders_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/state.db/orders.parquet
+  marks_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/marks.parquet
+  logs_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/logs.parquet
+  strategy:
+    id: com.argo-trading.examples.search
+    version: v1.24.0
+    name: Search
+  strategy_path: ""
+  data_path: /mnt/d/argo_work/btc/data/btc_eth_daily.parquet
+  initial_balance: 10000
+  final_balance: 13506.783495400003
+  portfolio_calculation: average_cost
+  monthly_trades:
+    - month: 2022-06
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-01
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2023-03
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-11
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-02
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2025-04
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 0
+      number_of_losing_trades: 1
+    - month: 2026-02
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+  monthly_balance:
+    - month: 2022-06
+      starting_balance: 10000
+      ending_balance: 10000
+      change: 0
+      realized_pnl: 0
+    - month: 2023-01
+      starting_balance: 10000
+      ending_balance: 9842.5894007
+      change: -157.41059929999938
+      realized_pnl: -157.4105993
+    - month: 2023-03
+      starting_balance: 9842.5894007
+      ending_balance: 9842.5894007
+      change: 0
+      realized_pnl: 0
+    - month: 2023-11
+      starting_balance: 9842.5894007
+      ending_balance: 12966.6914807
+      change: 3124.1020799999988
+      realized_pnl: 3124.10208
+    - month: 2025-02
+      starting_balance: 12966.6914807
+      ending_balance: 12966.6914807
+      change: 0
+      realized_pnl: 0
+    - month: 2025-04
+      starting_balance: 12966.6914807
+      ending_balance: 12776.5142718
+      change: -190.17720889999873
+      realized_pnl: -190.1772089
+    - month: 2026-02
+      starting_balance: 12776.5142718
+      ending_balance: 12776.5142718
+      change: 0
+      realized_pnl: 0
+  monthly_holding_time:
+    - month: 2023-01
+      min: 17884800
+      max: 17884800
+      avg: 17884800
+      median: 17884800
+    - month: 2023-11
+      min: 20908800
+      max: 20908800
+      avg: 20908800
+      median: 20908800
+    - month: 2025-04
+      min: 6566400
+      max: 6566400
+      avg: 6566400
+      median: 6566400
+  backtest_config:
+    initial_capital: 10000
+    broker: binance
+    decimal_precision: 2
+    market_data_cache_size: 1000
+    portfolio_calculation: average_cost
+    risk_free_rate: 0
+    sharpe_annualization_factor: 365
+    next_bar_execution: true
+  strategy_config: {"kind": "psy", "period": 14, "upper": 75, "lower": 25}
+- id: 3bf00538-0c8a-4dcc-83f2-e801c7757f18
+  timestamp: 2026-11-18T23:50:57.061673147+08:00
+  symbol: ETHUSDT
+  trade_result:
+    number_of_trades: 9
+    number_of_trading_pairs: 4
+    number_of_winning_trades: 4
+    number_of_losing_trades: 0
+    win_rate: 1
+    max_drawdown: 0
+    sharpe_ratio: 12.698126660432694
+  total_fees: 49.3194921
+  trade_holding_time:
+    min: 2678400
+    max: 34560000
+    avg: 16295040
+    median: 17798400
+    percentiles:
+        p25: 8.5536e+06
+        p50: 1.77984e+07
+        p75: 1.78848e+07
+        p90: 2.788992e+07
+        p95: 3.1224959999999996e+07
+        p99: 3.3892992e+07
+  trade_pnl:
+    realized_pnl: 2664.1877285250002
+    unrealized_pnl: 736.6094793750007
+    total_pnl: 3400.797207900001
+    maximum_loss: 0
+    maximum_profit: 4187.448009
+    median_pnl: 1168.3624665
+    percentiles:
+        p25: 861.05357985
+        p50: 1168.3624665
+        p75: 2094.53910075
+        p90: 3350.2844457000006
+        p95: 3768.866227349999
+        p99: 4103.731652669999
+    total_investment: 25539.975
+    pnl_percentage: 0.13315585500377355
+  buy_and_hold_pnl: -546.6475000000006
+  trades_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/state.db/trades.parquet
+  orders_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/state.db/orders.parquet
+  marks_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/marks.parquet
+  logs_file_path: /mnt/d/argo_work/btc/results_utilfix/20261118_234959/Search/07_psy14/btc_eth_daily/logs.parquet
+  strategy:
+    id: com.argo-trading.examples.search
+    version: v1.24.0
+    name: Search
+  strategy_path: ""
+  data_path: /mnt/d/argo_work/btc/data/btc_eth_daily.parquet
+  initial_balance: 10000
+  final_balance: 13400.797207900001
+  portfolio_calculation: average_cost
+  monthly_trades:
+    - month: 2022-02
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2022-03
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2022-06
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-01
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2023-03
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2023-10
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-04
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+    - month: 2025-07
+      number_of_trades: 1
+      number_of_trading_pairs: 1
+      number_of_winning_trades: 1
+      number_of_losing_trades: 0
+    - month: 2025-09
+      number_of_trades: 1
+      number_of_trading_pairs: 0
+      number_of_winning_trades: 0
+      number_of_losing_trades: 0
+  monthly_balance:
+    - month: 2022-02
+      starting_balance: 10000
+      ending_balance: 10000
+      change: 0
+      realized_pnl: 0
+    - month: 2022-03
+      starting_balance: 10000
+      ending_balance: 10939.822135
+      change: 939.8221350000003
+      realized_pnl: 939.822135
+    - month: 2022-06
+      starting_balance: 10939.822135
+      ending_balance: 10939.822135
+      change: 0
+      realized_pnl: 0
+    - month: 2023-01
+      starting_balance: 10939.822135
+      ending_balance: 12336.724933
+      change: 1396.9027979999992
+      realized_pnl: 1396.902798
+    - month: 2023-03
+      starting_balance: 12336.724933
+      ending_balance: 12336.724933
+      change: 0
+      realized_pnl: 0
+    - month: 2023-10
+      starting_balance: 12336.724933
+      ending_balance: 12961.4728474
+      change: 624.7479144000008
+      realized_pnl: 624.7479144
+    - month: 2025-04
+      starting_balance: 12961.4728474
+      ending_balance: 12961.4728474
+      change: 0
+      realized_pnl: 0
+    - month: 2025-07
+      starting_balance: 12961.4728474
+      ending_balance: 17148.9208564
+      change: 4187.448009
+      realized_pnl: 4187.448009
+    - month: 2025-09
+      starting_balance: 17148.9208564
+      ending_balance: 17148.9208564
+      change: 0
+      realized_pnl: 0
+  monthly_holding_time:
+    - month: 2022-03
+      min: 2678400
+      max: 2678400
+      avg: 2678400
+      median: 2678400
+    - month: 2023-01
+      min: 17884800
+      max: 17884800
+      avg: 17884800
+      median: 17884800
+    - month: 2023-10
+      min: 17798400
+      max: 17798400
+      avg: 17798400
+      median: 17798400
+    - month: 2025-07
+      min: 8553600
+      max: 8553600
+      avg: 8553600
+      median: 8553600
+  backtest_config:
+    initial_capital: 10000
+    broker: binance
+    decimal_precision: 2
+    market_data_cache_size: 1000
+    portfolio_calculation: average_cost
+    risk_free_rate: 0
+    sharpe_annualization_factor: 365
+    next_bar_execution: true
+  strategy_config: {"kind": "psy", "period": 14, "upper": 75, "lower": 25}
