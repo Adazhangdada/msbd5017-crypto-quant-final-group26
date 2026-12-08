@@ -236,7 +236,10 @@
     },
     {
       "path": "vendor/argo-fixes/README.md",
-      "sha256": "33bc10d19b9c452decba0beaa32b30dacc3a77fec332ae777421c8743aa36012"
+      "sha256": "33bc10d19b9c452decba0beaa32b30dacc3a77fec332ae777421c8743aa36012",
+      "approved_raw_sha256": [
+        "190b61d3ca8b1efec6dfe3f4fb8714ae65da034a797690e398a65968242c0ae4"
+      ]
     },
     {
       "path": "vendor/argo-fixes/argo-fixes.patch",
