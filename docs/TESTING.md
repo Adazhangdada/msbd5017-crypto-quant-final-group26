@@ -19,6 +19,16 @@ Python unit/integration tests generate isolated runs and delivery fixtures. Proo
 
 Existing configuration verifies source hashes strictly by original bytes. Fresh checkouts need CRLF for review_workflow.py, requirements-demo.txt, audit-tools.ts, delivery-tools.ts and verify-delivery.ts to match the original baseline; .gitattributes fixes these 5 files. Their SHA-256 values were verified against existing approvals without changing rules or approving arbitrary versions.
 
+## Included complete Williams14 example
+
+The original [Williams14 Review Package](../examples/review-packages/README.md)
+is now included for file-only or full local receiver review. Its bytes, 16-file
+manifest and recovery Record #1 Proof are preserved. The example README gives
+an offline CLI check and workbench steps. Live chain checks require available RPC;
+no signing key or transaction is required. Existing tests looking for old private
+paths do not automatically discover this example and may still skip. This new
+publication does not change the historical test counts below.
+
 ## Actual Record #13 receiver review (separately authorised inputs)
 
 Provide reviewers the original ZIP and corresponding Proof through controlled access, without private keys or the original research directory. After extraction, select directory + Proof in the Reviewer workbench with no manual digest. Expected files/replay/chain results pass, matching 168 fills and 1765 daily NAV values; historical sources remain unauthenticated.

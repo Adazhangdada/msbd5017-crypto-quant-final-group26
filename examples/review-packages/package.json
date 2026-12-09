@@ -1,0 +1,19 @@
+{
+  "schema": "group26.public-historical-review-package.v1",
+  "file": "Williams14-Record1.review-package.zip",
+  "bytes": 31294899,
+  "sha256": "8459c07bab1ac6ad419dc2128c6a53be3eb2f476fd8b80ade5182cc435eeba1d",
+  "delivery_id": "delivery-f6c179681c52453ab723feb226fb24d7",
+  "manifest_files": 16,
+  "manifest_sha256": "8fc2597dc928b4898a4433d4f72441bd15eb75a09b2edd9fd009cbb3772c1fd4",
+  "historical_registration": {
+    "profile": "recovery-20261203",
+    "chain_id": "31337",
+    "contract": "0x790039662c43307e40c09e504a2801c2C219031c",
+    "record_id": "1",
+    "block_number": 48
+  },
+  "publication": "Authorised original package; byte-identical to the accepted historical outer ZIP. Contains historical path metadata and engine/WASM binaries; reviewers do not execute them.",
+  "screening": "Nested ZIP CRC and per-file manifest hashes checked; no detected private-key/API-key patterns, known process credential values or nonempty credential fields. This is not a full binary security audit.",
+  "current_network_status": "Not checked during publication; historical registration is not a current RPC observation."
+}

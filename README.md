@@ -56,7 +56,7 @@ $env:ARGO_CHAINLAB_PROFILE = 'recovery-20261203'
 
 Open <http://127.0.0.1:8765/>. Keep the terminal running; Ctrl+C stops it. The researcher imports and analyses an existing Argo result and creates a delivery. The reviewer selects the complete Review Package ZIP, confirms the expected publisher and starts independent review. Legacy directory plus Proof inputs remain supported.
 
-A clone does not include private run history or complete research ZIPs. Obtain authorised materials separately. Read-only verification uses existing registration and requires no signing key or contract redeployment.
+A complete historical [Williams14 Review Package](examples/review-packages/README.md) is included for receiver review. Private run history and other full deliveries remain excluded. Read-only verification uses existing registration and requires no signing key or contract redeployment. Real chain checks depend on the configured network remaining available.
 
 ### Public portal
 
@@ -87,7 +87,8 @@ Copy the example only once. Set `REVIEWER_API_KEY` or `DEEPSEEK_API_KEY` in the 
 | Three-case replay, seven-ledger checks, MA sensitivity and IC research | Included fixed inputs; install `requirements-research.txt` |
 | Original AI experiment scoring: 20 tasks / 60 saved sessions | Included public archive; no API key or private fixtures |
 | New public AI replication | Included selected-field reports and labelled synthetic E17 fixture; own API key only for paid run |
-| Full original historical delivery audit or byte-identical AI inputs | Separately authorised original reports/packages; not included |
+| Complete historical Williams14 delivery review | Included [Review Package and instructions](examples/review-packages/README.md); dependencies installed; chain checks additionally need reachable RPC |
+| Other historical deliveries or exact full-input AI recreation | Separately authorised original materials; the included delivery does not replace original AI report inputs |
 | Public portal export/browser tests | Authorised frozen website materials; browser setup where required |
 
 ### Recompute the original AI scores offline
