@@ -165,6 +165,8 @@ Only the custom Harness and DeepSeek calls are validated. Third-party adapters, 
 
 ## Formal experiment and reproduction
 
+The [public benchmark archive](benchmark/README.md) now provides all 20 tasks, 60 saved session event streams, unchanged frozen scoring/execution source and offline score reproduction. It also supports new, explicitly authorised paid replications using disclosed selected-field report inputs and a synthetic E17 delivery. Original full-input reproduction remains a separate private-material route below.
+
 Formal outputs are under `build/reviewer-extension-formal-20261207/`: 20 tasks, 60 independent sessions and 79 API responses. A/B/C overall strict success rates were 45%/80%/95%; interpretation tasks 75%/66.7%/91.7%; active tasks 0%/100%/100%. C added approximately 104% input tokens and 18% mean latency relative to B. These results do not establish a general improvement in auditing ability.
 
 Original-pointer scoring excludes valid tool-summary citations, so the original `unsupported_structured_claims` column is not a count of factual hallucinations. Original scores, separately labelled post-hoc diagnostics and review of all 60 answers are retained. Final reports are under `build/reviewer-extension-closeout-posthoc-20261207/`. Interactive improvements did not rerun or overwrite experiments.

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09",
+  "validation_scope": "Source-only checkout copy; existing installed Python numerical dependencies, not fresh-machine installation.",
+  "offline_standard_library_verification": {
+    "sessions": 60,
+    "model_responses": 79,
+    "scores_matched": 60,
+    "original_aggregates_matched": true,
+    "model_api_calls": 0
+  },
+  "public_preparation": {
+    "questions_answers_initial_evidence_matched": 20,
+    "reference_tool_results_matched": 7,
+    "active_tool_results_matched": 8,
+    "new_E17_synthetic_label_verified": true,
+    "new_freeze_hashes_match": true,
+    "model_api_calls": 0
+  },
+  "guards": {
+    "changed_archive_rejected": true,
+    "paid_run_without_opt_in_rejected": true,
+    "key_and_machine_path_scan": "no detected matches"
+  },
+  "original_source_files_unchanged": 80,
+  "approved_project_sources_matching": 60,
+  "live_public_replication_run": "not executed; requires user model API credentials and explicit --allow-api",
+  "wrapper_sha256": "83a2540caee1661c3d0de412c3173bd2585facffe31814c047ce24f700ff778f"
+}

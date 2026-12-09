@@ -16,18 +16,6 @@ MSBD5017 · Group 26. An Argo-based cryptocurrency strategy research and review 
 
 The public website provides displays and demonstrations; complete delivery review runs in the local workbench. Fixed research data is included in the repository. Users configure their own private delivery packages, wallets and model keys.
 
-## Research reproduction
-
-```powershell
-python -m pip install -r requirements-research.txt
-python final_project/independent_replay.py
-python final_project/parameter_sensitivity.py
-python final_project/report_extended_cases.py --runs final_project/input/saved_runs --prices final_project/input/btc_eth_daily.parquet --output build/extended-cases.json
-python final_project/qiyuan_signal_ic.py --output build/signal-ic-new
-```
-
-`build/` contains new output from each run. Existing audit packages, source manifests and formal Proof files retain their original bytes.
-
 ## Prerequisites
 
 Windows, Python 3.11, Node.js 24, Bun and Git. Run all commands from the repository root. Initial dependency installation requires internet access.
@@ -42,6 +30,20 @@ bun run build
 ```
 
 `bun run build` compiles the existing contracts locally; it does not deploy them or send transactions.
+
+## Research reproduction
+
+After installation, run these commands with the same virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-research.txt
+.\.venv\Scripts\python.exe final_project/independent_replay.py
+.\.venv\Scripts\python.exe final_project/parameter_sensitivity.py
+.\.venv\Scripts\python.exe final_project/report_extended_cases.py --runs final_project/input/saved_runs --prices final_project/input/btc_eth_daily.parquet --output build/extended-cases.json
+.\.venv\Scripts\python.exe final_project/qiyuan_signal_ic.py --output build/signal-ic-new
+```
+
+`build/` contains new output from each run. Existing audit packages, source manifests and formal Proof files retain their original bytes.
 
 ## Deploy and start
 
@@ -76,6 +78,31 @@ Copy-Item reviewer_skill/resources.example.json reviewer_skill/resources.local.j
 ```
 
 Copy the example only once. Set `REVIEWER_API_KEY` or `DEEPSEEK_API_KEY` in the environment before starting; keep credentials out of source files. The default model is DeepSeek Flash. Each question starts a new session and uses English by default. API requests may incur charges. See [CLI configuration](reviewer_skill/README.md) or [the distributable Skill](argo-reviewer/README.md) for other Agent hosts.
+
+## What a public clone can reproduce
+
+| Activity | Additional materials or credentials |
+|---|---|
+| Main Python/Reviewer tests, TypeScript checking and simulated-chain tests | Installed dependencies; private-fixture cases explicitly skip |
+| Three-case replay, seven-ledger checks, MA sensitivity and IC research | Included fixed inputs; install `requirements-research.txt` |
+| Original AI experiment scoring: 20 tasks / 60 saved sessions | Included public archive; no API key or private fixtures |
+| New public AI replication | Included selected-field reports and labelled synthetic E17 fixture; own API key only for paid run |
+| Full original historical delivery audit or byte-identical AI inputs | Separately authorised original reports/packages; not included |
+| Public portal export/browser tests | Authorised frozen website materials; browser setup where required |
+
+### Recompute the original AI scores offline
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 reviewer_skill/benchmark/reproduce.py verify --output build/ai-archive-check
+```
+
+Use a new output directory. This rescoring checks the unchanged frozen scorer against
+60 saved event streams and reproduces the original aggregates without API calls.
+[Public benchmark instructions](reviewer_skill/benchmark/README.md) also explain
+`prepare` (local tool checks, no API) and an explicitly opted-in paid `run`.
+Public logs redact machine paths. A new replication uses disclosed report derivatives
+and a synthetic E17 delivery; it is distinct from the original private full-input run,
+and identical new model answers are not guaranteed.
 
 ## Run tests
 

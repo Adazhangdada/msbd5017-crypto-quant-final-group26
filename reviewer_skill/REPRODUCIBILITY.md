@@ -10,10 +10,32 @@ report JSON or delivery formats. Examples do not create reports, download data o
 `resources.local.json` is Git-ignored. Do not put personal paths, keys or research text in example files.
 Local tools need no model key; the interactive Agent needs the user's own model-service environment variables.
 
-## Original 20-task/60-session experiment: authorised fixtures required
+## Public archive: original scoring and new replications
+
+The repository now includes the [public benchmark package](benchmark/README.md).
+To recompute all 60 historical scores and original summary metrics without an API key:
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 reviewer_skill/benchmark/reproduce.py verify --output build/ai-archive-check
+```
+
+The archive contains original questions/references, model answers, scores, usage,
+timing and path-redacted event streams, plus unchanged frozen execution/scoring source.
+Published hashes and original hashes distinguish derivatives from complete originals.
+No private full delivery, original source paths or model credentials are distributed.
+
+`prepare` additionally validates all original initial evidence and active tool outputs
+using selected-field report derivatives and a synthetic E17 files-only delivery.
+A new task copy explicitly labels E17 synthetic before its new freeze. Original archived
+tasks and scores remain unchanged. `run --allow-api` then permits a new, budget-limited
+paid experiment with the same questions, answers, Skill, tools and scoring rules.
+This is a public-input replication, not byte-identical historical input reproduction;
+new model answers, timing and cost can differ. See the package README for exact commands.
+
+## Legacy full-input rerun: authorised original fixtures required
 
 `evaluate.py` retains the frozen formal implementation; it is not a generic arbitrary-dataset evaluator.
-A clean clone excludes `build/` and **cannot directly reproduce the full original experiment**.
+A clean clone excludes private `build/` inputs. The legacy evaluator below needs the original full inputs; use the public package above for offline score reproduction or a disclosed public-input replication.
 In addition to code and Python dependencies, prepare/run require these original local inputs at their original locations:
 
 | Material | Purpose |
