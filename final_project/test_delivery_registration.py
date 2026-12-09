@@ -18,9 +18,9 @@ class RegistrationTests(unittest.TestCase):
                 p.write_bytes(raw);r=verify_sources(root,manifest);self.assertEqual(r['status'],'pass');self.assertEqual(r['files'][0]['actual_sha256'],hashlib.sha256(raw).hexdigest())
             for raw in (b'alpha\r\nbeta\n',lf+b' ',crlf+b' '):p.write_bytes(raw);self.assertEqual(verify_sources(root,manifest)['status'],'fail')
             p.write_bytes(crlf);self.assertEqual(verify_sources(root,{'files':[dict(path='text',sha256=hashlib.sha256(lf).hexdigest())]})['status'],'fail')
-    def test_all_trusted_sources_and_four_profiles(self):
+    def test_all_trusted_sources_and_five_profiles(self):
         m=read_json(ROOT/'config/review-sources.json');self.assertEqual(verify_sources(ROOT,m)['status'],'pass')
-        profiles=[e for e in m['files'] if 'approved_raw_sha256' in e];self.assertEqual(len(profiles),4)
+        profiles=[e for e in m['files'] if 'approved_raw_sha256' in e];self.assertEqual(len(profiles),5)
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.did='delivery-'+'a'*32
         for rel in ['config/review-sources.json','scripts/chainlab-manifest.json',*reg.PROGRAMS]:
